@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head><meta charset="utf-8"><title>Generator imagini galerie (Canvas 2D)</title></head>
+<body style="background:#000">
+<canvas id="c" width="1200" height="800"></canvas>
+<script>
+// Unealta folosita pentru a genera imaginile originale din galerie (arta procedurala).
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1200, H = 800;
+let seed = 1;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const R = (a, b) => a + rnd() * (b - a);
+const TAU = Math.PI * 2;
+
+function bg(c1, c2, c3) {
+  const gr = g.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, W * 0.8);
+  gr.addColorStop(0, c1); gr.addColorStop(0.55, c2); gr.addColorStop(1, c3);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+function stars(nr, col = '255,255,255') {
+  for (let i = 0; i < nr; i++) {
+    g.fillStyle = `rgba(${col},${R(0.1, 0.7)})`;
+    g.beginPath(); g.arc(R(0, W), R(0, H), R(0.3, 1.6), 0, TAU); g.fill();
+  }
+}
+function glowDot(x, y, r, col, a = 1) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r * 4);
+  gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.25, `rgba(${col},${a * 0.5})`); gr.addColorStop(1, `rgba(${col},0)`);
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 4, 0, TAU); g.fill();
+  g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(x, y, r * 0.6, 0, TAU); g.fill();
+}
+function grid(col = 'rgba(0,240,255,0.06)', step = 40) {
+  g.strokeStyle = col; g.lineWidth = 1;
+  for (let x = 0; x < W; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y < H; y += step) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+}
+function vignette() {
+  const gr = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.75);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.65)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+function label(txt) {
+  g.font = '600 22px "DejaVu Sans Mono", monospace'; g.fillStyle = 'rgba(255,255,255,0.55)';
+  g.fillText(txt, 36, H - 36);
+}
+
+const ART = {
+  'retea-neuronala'() {
+    bg('#10204a', '#070b1f', '#020309'); grid('rgba(120,160,255,0.05)');
+    const layers = [5, 8, 10, 8, 4], pts = [];
+    layers.forEach((nr, li) => {
+      const x = 180 + li * 210, arr = [];
+      for (let i = 0; i < nr; i++) arr.push([x, H / 2 + (i - (nr - 1) / 2) * 62]);
+      pts.push(arr);
+    });
+    g.globalCompositeOperation = 'lighter';
+    for (let l = 0; l < pts.length - 1; l++)
+      pts[l].forEach(a => pts[l + 1].forEach(b => {
+        const w = rnd(); const col = w > 0.5 ? '0,229,255' : '178,75,255';
+        g.strokeStyle = `rgba(${col},${0.05 + w * 0.3})`; g.lineWidth = 0.5 + w * 2;
+        g.beginPath(); g.moveTo(...a); g.bezierCurveTo(a[0] + 90, a[1], b[0] - 90, b[1], ...b); g.stroke();
+      }));
+    pts.flat().forEach(([x, y]) => glowDot(x, y, R(5, 9), rnd() > 0.5 ? '0,229,255' : '210,120,255', 0.9));
+    g.globalCompositeOperation = 'source-over'; vignette(); label('// rețea neuronală profundă');
+  },
+  'creier-digital'() {
+    bg('#2a0c46', '#0b0620', '#020107'); stars(200);
+    const pts = [];
+    for (let i = 0; i < 1400; i++) {
+      const side = rnd() > 0.5 ? 1 : -1, a = R(0, TAU), r = Math.sqrt(rnd());
+      let x = W / 2 + side * 130 + Math.cos(a) * r * 220, y = H / 2 - 20 + Math.sin(a) * r * 190;
+      x += Math.sin(y * 0.05) * 12; // girusuri
+      if (Math.abs(x - W / 2) < 12) continue;
+      pts.push([x, y]);
+    }
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < Math.min(pts.length, i + 25); j++) {
+      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+      if (d < 45) { g.strokeStyle = `rgba(255,80,220,${0.25 - d / 200})`; g.lineWidth = 0.7; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[j]); g.stroke(); }
+    }
+    pts.forEach(([x, y]) => { g.fillStyle = `rgba(${rnd() > 0.5 ? '255,120,240' : '120,220,255'},0.8)`; g.fillRect(x, y, 2, 2); });
+    for (let i = 0; i < 25; i++) { const p = pts[Math.floor(R(0, pts.length))]; glowDot(p[0], p[1], 4, '255,140,255', 0.8); }
+    // trunchi cerebral
+    g.strokeStyle = 'rgba(120,220,255,0.5)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(W / 2 + 40, H / 2 + 160); g.quadraticCurveTo(W / 2 + 60, H / 2 + 230, W / 2 + 30, H / 2 + 300); g.stroke();
+    g.globalCompositeOperation = 'source-over'; vignette(); label('// creier digital');
+  },
+  'robot-asistent'() {
+    bg('#123a52', '#081422', '#02060b'); grid('rgba(0,229,255,0.05)', 50);
+    const cx = W / 2, cy = H / 2 + 10;
+    // halou
+    g.globalCompositeOperation = 'lighter';
+    for (let r = 360; r > 200; r -= 40) { g.strokeStyle = `rgba(0,229,255,${0.05 + (360 - r) / 1600})`; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke(); }
+    g.globalCompositeOperation = 'source-over';
+    // cap
+    const headG = g.createLinearGradient(cx - 200, cy - 200, cx + 200, cy + 200);
+    headG.addColorStop(0, '#e9f2ff'); headG.addColorStop(0.5, '#9fb3cf'); headG.addColorStop(1, '#3b4a63');
+    g.fillStyle = headG; g.beginPath(); g.roundRect(cx - 190, cy - 170, 380, 330, 90); g.fill();
+    // antene
+    g.strokeStyle = '#9fb3cf'; g.lineWidth = 8;
+    [[-110, -1], [110, 1]].forEach(([dx, s]) => { g.beginPath(); g.moveTo(cx + dx, cy - 165); g.lineTo(cx + dx + s * 30, cy - 250); g.stroke(); glowDot(cx + dx + s * 30, cy - 255, 9, '255,70,200'); });
+    // vizor
+    const v = g.createLinearGradient(0, cy - 90, 0, cy + 40); v.addColorStop(0, '#050b18'); v.addColorStop(1, '#101e3a');
+    g.fillStyle = v; g.beginPath(); g.roundRect(cx - 150, cy - 95, 300, 140, 60); g.fill();
+    g.globalCompositeOperation = 'lighter';
+    [-65, 65].forEach(dx => { glowDot(cx + dx, cy - 25, 22, '0,229,255'); g.strokeStyle = 'rgba(0,229,255,0.9)'; g.lineWidth = 6; g.beginPath(); g.arc(cx + dx, cy - 25, 30, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); });
+    // gura - egalizator
+    for (let i = 0; i < 13; i++) { const h = 8 + Math.abs(Math.sin(i * 0.9)) * 34; g.fillStyle = 'rgba(0,229,255,0.85)'; g.fillRect(cx - 104 + i * 16, cy + 100 - h / 2, 9, h); }
+    g.globalCompositeOperation = 'source-over';
+    // urechi
+    g.fillStyle = '#5d6f8c'; [-1, 1].forEach(s => { g.beginPath(); g.roundRect(cx + s * 210 - 22, cy - 60, 44, 120, 18); g.fill(); });
+    vignette(); label('// asistent virtual');
+  },
+  'matrice-date'() {
+    g.fillStyle = '#010804'; g.fillRect(0, 0, W, H);
+    const chars = '01AIΣπλ∫ΔΩ<>{}#$€%'; g.font = '20px "DejaVu Sans Mono", monospace';
+    for (let col = 0; col < W / 18; col++) {
+      const len = Math.floor(R(8, 40)), start = R(-200, H);
+      for (let i = 0; i < len; i++) {
+        const y = start + i * 22, a = i / len;
+        g.fillStyle = i === len - 1 ? 'rgba(220,255,230,1)' : `rgba(0,255,120,${a * 0.85})`;
+        g.fillText(chars[Math.floor(R(0, chars.length))], col * 18, y);
+      }
+    }
+    g.globalCompositeOperation = 'lighter';
+    const gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 380); gr.addColorStop(0, 'rgba(0,255,120,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'source-over';
+    g.font = '800 140px "DejaVu Sans", sans-serif'; g.textAlign = 'center';
+    g.shadowColor = '#00ff88'; g.shadowBlur = 40; g.fillStyle = 'rgba(230,255,240,0.95)'; g.fillText('DATA', W / 2, H / 2 + 50); g.shadowBlur = 0; g.textAlign = 'left';
+    vignette(); label('// fluxul datelor');
+  },
+  'bursa-ai'() {
+    bg('#0b2a2a', '#06121a', '#020508'); grid('rgba(0,255,180,0.05)');
+    let p = 600; const cw = 20, candles = [];
+    for (let i = 0; i < 40; i++) { const o = p, c = p + R(-38, 34) - 2.5; const hi = Math.min(o, c) - R(5, 25), lo = Math.max(o, c) + R(5, 25); candles.push({ o, c, hi, lo }); p = c; }
+    candles.forEach((k, i) => {
+      const x = 70 + i * cw, up = k.c < k.o; g.strokeStyle = g.fillStyle = up ? '#19f0a0' : '#ff4d7a';
+      g.lineWidth = 2; g.beginPath(); g.moveTo(x + 7, k.hi); g.lineTo(x + 7, k.lo); g.stroke();
+      g.fillRect(x, Math.min(k.o, k.c), 14, Math.max(3, Math.abs(k.c - k.o)));
+    });
+    // predictie AI
+    const lastX = 70 + 39 * cw + 7; let y = p; const pred = [[lastX, y]];
+    for (let i = 1; i <= 12; i++) { y -= R(4, 16); pred.push([lastX + i * 22, y]); }
+    g.fillStyle = 'rgba(178,75,255,0.18)'; g.beginPath();
+    pred.forEach(([x, yy], i) => g.lineTo(x, yy - i * 6)); pred.slice().reverse().forEach(([x, yy], i) => g.lineTo(x, yy + (pred.length - 1 - i) * 6)); g.fill();
+    g.setLineDash([10, 8]); g.strokeStyle = '#c77dff'; g.lineWidth = 4; g.shadowColor = '#c77dff'; g.shadowBlur = 20;
+    g.beginPath(); pred.forEach(([x, yy]) => g.lineTo(x, yy)); g.stroke(); g.setLineDash([]); g.shadowBlur = 0;
+    glowDot(...pred[pred.length - 1], 8, '199,125,255');
+    // medie mobila
+    g.strokeStyle = 'rgba(0,229,255,0.8)'; g.lineWidth = 3; g.beginPath();
+    candles.forEach((k, i) => { const s = candles.slice(Math.max(0, i - 5), i + 1); g.lineTo(77 + i * cw, s.reduce((a, b) => a + b.c, 0) / s.length); }); g.stroke();
+    g.font = '700 28px "DejaVu Sans", sans-serif'; g.fillStyle = '#fff'; g.fillText('PREDICȚIE AI', W - 300, 80);
+    g.font = '20px "DejaVu Sans Mono", monospace'; g.fillStyle = '#19f0a0'; g.fillText('▲ +12.4%  încredere 87%', W - 300, 115);
+    vignette(); label('// analiză bursieră cu AI');
+  },
+  'placa-circuit'() {
+    bg('#08261b', '#04140e', '#010604');
+    g.lineCap = 'round';
+    for (let i = 0; i < 90; i++) {
+      let x = Math.round(R(0, W) / 20) * 20, y = Math.round(R(0, H) / 20) * 20; const pth = [[x, y]];
+      for (let s = 0; s < 6; s++) { const d = Math.floor(R(0, 4)); const L = Math.round(R(2, 8)) * 20; if (d === 0) x += L; else if (d === 1) y += L; else if (d === 2) { x += L; y += L; } else { x += L; y -= L; } pth.push([x, y]); }
+      g.strokeStyle = 'rgba(40,255,170,0.35)'; g.lineWidth = 3; g.beginPath(); pth.forEach(pt => g.lineTo(...pt)); g.stroke();
+      g.fillStyle = '#04140e'; g.strokeStyle = 'rgba(40,255,170,0.7)'; g.lineWidth = 2;
+      [pth[0], pth[pth.length - 1]].forEach(([a, b]) => { g.beginPath(); g.arc(a, b, 5, 0, TAU); g.fill(); g.stroke(); });
+      if (rnd() > 0.7) { g.globalCompositeOperation = 'lighter'; const k = pth[Math.floor(R(1, pth.length))]; glowDot(k[0], k[1], 5, '120,255,200'); g.globalCompositeOperation = 'source-over'; }
+    }
+    // cip central
+    const cx = W / 2, cy = H / 2;
+    g.fillStyle = '#0b0f14'; g.strokeStyle = '#28ffaa'; g.lineWidth = 3;
+    for (let i = 0; i < 10; i++) ['t', 'b', 'l', 'r'].forEach(s => { g.fillStyle = '#c9a45a'; const o = -135 + i * 30; if (s === 't') g.fillRect(cx + o, cy - 180, 10, 30); if (s === 'b') g.fillRect(cx + o, cy + 150, 10, 30); if (s === 'l') g.fillRect(cx - 180, cy + o, 30, 10); if (s === 'r') g.fillRect(cx + 150, cy + o, 30, 10); });
+    g.fillStyle = '#0b0f14'; g.beginPath(); g.roundRect(cx - 150, cy - 150, 300, 300, 18); g.fill(); g.stroke();
+    g.font = '800 110px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.shadowColor = '#28ffaa'; g.shadowBlur = 35; g.fillStyle = '#c9ffe9'; g.fillText('AI', cx, cy + 38); g.shadowBlur = 0; g.textAlign = 'left';
+    vignette(); label('// procesor neuronal (NPU)');
+  },
+  'galaxie-date'() {
+    g.fillStyle = '#03020a'; g.fillRect(0, 0, W, H); stars(500);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 9000; i++) {
+      const arm = Math.floor(R(0, 3)), r = Math.pow(rnd(), 0.7) * 380, a = arm * TAU / 3 + r * 0.018 + R(-0.35, 0.35) * (1 - r / 500);
+      const x = W / 2 + Math.cos(a) * r * 1.25, y = H / 2 + Math.sin(a) * r * 0.62;
+      const t = r / 380; g.fillStyle = `rgba(${Math.floor(255 - t * 180)},${Math.floor(140 + t * 60)},255,${0.5 - t * 0.3})`;
+      g.fillRect(x, y, 1.6, 1.6);
+    }
+    glowDot(W / 2, H / 2, 40, '255,200,255', 0.8);
+    g.globalCompositeOperation = 'source-over'; vignette(); label('// universul datelor (big data)');
+  },
+  'ochi-ai'() {
+    bg('#2b0a0a', '#0f0406', '#030102');
+    const cx = W / 2, cy = H / 2;
+    g.strokeStyle = 'rgba(255,90,90,0.12)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(i / 60 * TAU) * 900, cy + Math.sin(i / 60 * TAU) * 900); g.stroke(); }
+    // forma ochiului
+    g.save(); g.beginPath(); g.moveTo(cx - 420, cy); g.quadraticCurveTo(cx, cy - 300, cx + 420, cy); g.quadraticCurveTo(cx, cy + 300, cx - 420, cy); g.closePath();
+    g.fillStyle = '#0a0a12'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#ff5050'; g.shadowColor = '#ff3030'; g.shadowBlur = 30; g.stroke(); g.shadowBlur = 0; g.clip();
+    g.globalCompositeOperation = 'lighter';
+    for (let r = 170; r > 20; r -= 10) { g.strokeStyle = `rgba(255,${80 + r / 2},60,${0.25 + (170 - r) / 400})`; g.lineWidth = 3; g.setLineDash([R(4, 30), R(4, 14)]); g.beginPath(); g.arc(cx, cy, r, R(0, TAU), R(0, TAU) + TAU * 0.9); g.stroke(); }
+    g.setLineDash([]); glowDot(cx, cy, 30, '255,60,60');
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, 42, 0, TAU); g.fill();
+    g.restore();
+    // chenare detectie
+    g.strokeStyle = '#ffd166'; g.lineWidth = 3; g.font = '18px "DejaVu Sans Mono", monospace'; g.fillStyle = '#ffd166';
+    [[120, 120, 'persoană 0.97'], [900, 560, 'mașină 0.91'], [880, 110, 'semn 0.88']].forEach(([x, y, t]) => { g.strokeRect(x, y, 190, 120); g.fillText(t, x, y - 10); });
+    vignette(); label('// viziune computerizată');
+  },
+  'glob-financiar'() {
+    bg('#0c1f45', '#050c1d', '#010308'); stars(300);
+    const cx = W / 2, cy = H / 2, Rr = 270;
+    const gl = g.createRadialGradient(cx - 80, cy - 80, 20, cx, cy, Rr); gl.addColorStop(0, '#1b4b8f'); gl.addColorStop(1, '#06132b');
+    g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, Rr, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(100,180,255,0.25)'; g.lineWidth = 1;
+    for (let i = -80; i <= 80; i += 20) { const y = cy + Math.sin(i * Math.PI / 180) * Rr, rx = Math.cos(i * Math.PI / 180) * Rr; g.beginPath(); g.ellipse(cx, y, rx, rx * 0.12, 0, 0, TAU); g.stroke(); }
+    for (let i = 0; i < 180; i += 20) { g.beginPath(); g.ellipse(cx, cy, Math.abs(Math.cos(i * Math.PI / 180)) * Rr, Rr, 0, 0, TAU); g.stroke(); }
+    const cities = []; for (let i = 0; i < 16; i++) { const a = R(0, TAU), r = Math.sqrt(rnd()) * Rr * 0.92; cities.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 22; i++) {
+      const a = cities[Math.floor(R(0, 16))], b = cities[Math.floor(R(0, 16))]; if (a === b) continue;
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - Math.hypot(a[0] - b[0], a[1] - b[1]) * 0.45;
+      g.strokeStyle = rnd() > 0.5 ? 'rgba(255,209,102,0.7)' : 'rgba(0,229,255,0.7)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(mx, my, ...b); g.stroke();
+    }
+    cities.forEach(([x, y]) => glowDot(x, y, 4, '255,209,102'));
+    g.globalCompositeOperation = 'source-over';
+    g.font = '700 30px "DejaVu Sans", sans-serif'; ['€', '$', '£', '¥', 'RON', '₿'].forEach((s, i) => { g.fillStyle = 'rgba(255,209,102,0.85)'; const a = i / 6 * TAU; g.fillText(s, cx + Math.cos(a) * 360 - 15, cy + Math.sin(a) * 330 + 10); });
+    vignette(); label('// rețeaua financiară globală');
+  },
+  'monede-crestere'() {
+    bg('#3a2a06', '#140e03', '#050301');
+    const base = H - 140;
+    for (let s = 0; s < 7; s++) {
+      const x = 170 + s * 140, nr = 3 + s * 3;
+      for (let i = 0; i < nr; i++) {
+        const y = base - i * 18; const gr = g.createLinearGradient(x - 50, 0, x + 50, 0);
+        gr.addColorStop(0, '#7a5410'); gr.addColorStop(0.5, '#ffd98a'); gr.addColorStop(1, '#8a6012');
+        g.fillStyle = gr; g.beginPath(); g.ellipse(x, y + 8, 52, 16, 0, 0, Math.PI); g.lineTo(x - 52, y); g.ellipse(x, y, 52, 16, 0, Math.PI, 0); g.fill();
+        g.fillStyle = '#e8b84a'; g.beginPath(); g.ellipse(x, y, 52, 16, 0, 0, TAU); g.fill();
+        g.strokeStyle = 'rgba(120,80,10,0.6)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 40, 11, 0, 0, TAU); g.stroke();
+      }
+    }
+    g.strokeStyle = '#19f0a0'; g.lineWidth = 7; g.shadowColor = '#19f0a0'; g.shadowBlur = 25; g.lineCap = 'round';
+    g.beginPath(); for (let s = 0; s < 7; s++) g.lineTo(170 + s * 140, base - (3 + s * 3) * 18 - 60 + Math.sin(s * 2) * 15); g.stroke();
+    const ex = 170 + 6 * 140, ey = base - 21 * 18 - 60 + Math.sin(12) * 15;
+    g.fillStyle = '#19f0a0'; g.beginPath(); g.moveTo(ex + 30, ey - 25); g.lineTo(ex - 10, ey - 30); g.lineTo(ex + 15, ey + 10); g.fill(); g.shadowBlur = 0;
+    vignette(); label('// investiții și dobândă compusă');
+  },
+  'unde-date'() {
+    bg('#0d1033', '#060718', '#010104');
+    g.globalCompositeOperation = 'lighter';
+    for (let l = 0; l < 60; l++) {
+      const t = l / 60; g.strokeStyle = `hsla(${190 + t * 110},100%,60%,${0.12 + t * 0.2})`; g.lineWidth = 1.5;
+      g.beginPath();
+      for (let x = 0; x <= W; x += 6) {
+        const y = H / 2 + Math.sin(x * 0.006 + l * 0.12) * (120 + l * 2) * Math.sin(x * 0.0026 + 0.5) + Math.cos(x * 0.013 + l * 0.3) * 30 + (l - 30) * 3;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over'; vignette(); label('// semnale și învățare automată');
+  },
+  'chatbot'() {
+    bg('#1d0f3d', '#0b0620', '#03020a'); grid('rgba(178,75,255,0.05)');
+    const bubble = (x, y, w, h, col, txt, right) => {
+      g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, 26); g.fill();
+      g.beginPath(); if (right) { g.moveTo(x + w - 30, y + h); g.lineTo(x + w, y + h + 22); g.lineTo(x + w - 60, y + h); } else { g.moveTo(x + 30, y + h); g.lineTo(x, y + h + 22); g.lineTo(x + 60, y + h); } g.fill();
+      g.fillStyle = right ? '#0b0620' : '#fff'; g.font = '26px "DejaVu Sans", sans-serif';
+      txt.split('\n').forEach((ln, i) => g.fillText(ln, x + 30, y + 50 + i * 36));
+    };
+    bubble(560, 90, 520, 110, '#e7dcff', 'Ce este inteligența\nartificială?', true);
+    g.shadowColor = '#b24bff'; g.shadowBlur = 30;
+    bubble(110, 260, 640, 190, 'rgba(110,40,200,0.85)', 'Este capacitatea unui sistem\ninformatic de a învăța din date,\nde a raționa și de a lua decizii.', false);
+    g.shadowBlur = 0;
+    bubble(700, 520, 380, 90, '#e7dcff', 'Super! Mulțumesc 🙂', true);
+    [0, 1, 2].forEach(i => glowDot(170 + i * 40, 560, 7, '178,75,255'));
+    vignette(); label('// procesarea limbajului natural (NLP)');
+  },
+};
+
+window.drawArt = function (name, s) {
+  seed = s || 7; g.globalCompositeOperation = 'source-over'; g.shadowBlur = 0; g.setLineDash([]); g.textAlign = 'left';
+  g.clearRect(0, 0, W, H); ART[name]();
+  return cv.toDataURL('image/jpeg', 0.86);
+};
+window.artNames = Object.keys(ART);
+</script>
+</body>
+</html>
