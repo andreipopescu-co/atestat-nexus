@@ -2,7 +2,10 @@
 
 Site web realizat pentru **examenul de atestat profesional la informatică**.
 
-## Cum se deschide
+## Site online
+🌐 **https://andreipopescu-co.github.io/atestat-nexus/** (găzduit cu GitHub Pages)
+
+## Cum se deschide local
 Dublu-click pe **`index.html`** (Chrome, Edge sau Firefox). Nu necesită server sau instalări și funcționează și fără internet.
 
 ## Pagini
