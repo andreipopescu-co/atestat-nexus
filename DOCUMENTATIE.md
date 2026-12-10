@@ -5,7 +5,7 @@
 **Tip lucrare:** site web (produs informatic) cu mai multe pagini
 
 **Elev:** Popescu Andrei-George-Constantin, clasa a XII-a A
-**Profesor coordonator:** Petroescu Adriana
+**Profesor coordonator:** Petrescu Adriana
 **Unitatea de învățământ:** Colegiul Național de Informatică „Carmen Sylva” din Petroșani
 **Anul:** 2026
 
