@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NEXUS·AI — site despre inteligența artificială și finanțele viitorului. Proiect pentru atestatul la informatică.">
-  <title>NEXUS·AI — Acasă</title>
-  <meta name="claude:search" content="Site educativ în limba română despre inteligența artificială și finanțe, cu șapte pagini: acasă, informații, AI și finanțe, galerie, laborator 3D, quiz și contact. Vizitatorul rotește obiecte 3D, încearcă o rețea neuronală, urmărește un grafic bursier simulat și ascultă muzică originală. Temă întunecată, neon cyan și violet, stil futurist.">
+  <meta name="description" content="NEXUS Robotics — site despre roboți și robotică. Proiect pentru atestatul la informatică.">
+  <title>NEXUS Robotics — Acasă</title>
+  <meta name="claude:search" content="Site educativ în limba română despre roboți și robotică, cu șase pagini: acasă, informații, aplicații, galerie, laborator 3D și contact. Vizitatorul rotește roboți 3D, controlează un braț robotic, își configurează propriul robot și vede o galerie de imagini. Temă întunecată, neon cyan și violet, stil futurist.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
@@ -17,21 +17,20 @@
   <div id="loader">
     <div>
       <div class="loader-core"><span></span><span></span><span></span></div>
-      <div class="loader-text">INIȚIALIZARE AI</div>
+      <div class="loader-text">PORNIRE SISTEME</div>
     </div>
   </div>
 
   <!-- Bara de navigație -->
   <header class="navbar">
     <nav class="nav-inner">
-      <a href="index.html" class="logo"><span class="logo-mark">AI</span>NEXUS</a>
+      <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" fill="#05060f"/><circle cx="9" cy="13" r="2" fill="#00e5ff"/><circle cx="15" cy="13" r="2" fill="#00e5ff"/><rect x="11" y="2" width="2" height="5" fill="#05060f"/></svg></span>NEXUS</a>
       <ul class="nav-links">
         <li><a href="index.html" data-page="acasa">Acasă</a></li>
         <li><a href="informatii.html" data-page="informatii">Informații</a></li>
-        <li><a href="finante.html" data-page="finante">AI &amp; Finanțe</a></li>
+        <li><a href="aplicatii.html" data-page="aplicatii">Aplicații</a></li>
         <li><a href="galerie.html" data-page="galerie">Galerie</a></li>
         <li><a href="laborator-3d.html" data-page="laborator">Laborator 3D</a></li>
-        <li><a href="quiz.html" data-page="quiz">Quiz</a></li>
         <li><a href="contact.html" data-page="contact">Contact</a></li>
       </ul>
       <div class="nav-tools">
@@ -42,27 +41,27 @@
   </header>
 
   <main>
-    <!-- HERO cu scenă 3D -->
+    <!-- HERO cu robot 3D -->
     <section class="hero">
-      <div id="hero-3d" title="Click pe nucleu pentru un puls de energie"></div>
+      <div id="hero-3d" title="Apasă pe robot ca să te salute"></div>
       <div class="container">
         <div class="hero-content">
           <span class="eyebrow">// Proiect atestat informatică</span>
           <h1>
-            <span class="line"><span>Inteligența</span></span>
-            <span class="line"><span class="grad-text">Artificială</span></span>
+            <span class="line"><span>Lumea</span></span>
+            <span class="line"><span class="grad-text">Roboților</span></span>
           </h1>
-          <p class="typewriter" data-type="învață din date.|prezice piețele financiare.|recunoaște imagini și voci.|transformă viitorul."></p>
-          <p class="lead">Descoperă cum gândesc mașinile, cum se antrenează o rețea neuronală și cum schimbă AI-ul lumea banilor — prin text, imagini, obiecte 3D, muzică și jocuri interactive.</p>
+          <p class="typewriter" data-type="construiesc mașini.|explorează planeta Marte.|operează în spitale.|lucrează alături de oameni."></p>
+          <p class="lead">Descoperă din ce sunt făcuți roboții, cum se mișcă un braț robotic și unde îi întâlnim — de la fabrici și spitale până pe alte planete. Totul prin text, imagini, obiecte 3D și simulări interactive.</p>
           <div class="hero-actions">
-            <a href="informatii.html" class="btn">Explorează AI →</a>
+            <a href="informatii.html" class="btn">Descoperă roboții →</a>
             <a href="laborator-3d.html" class="btn btn-ghost">🧊 Laborator 3D</a>
           </div>
         </div>
       </div>
       <div class="hero-badge card mono">
-        <span style="color:var(--green)">●</span> model.status = <b style="color:var(--cyan)">"online"</b><br>
-        acuratețe: <b style="color:var(--gold)">97,4%</b>
+        <span style="color:var(--green)">●</span> robot.status = <b style="color:var(--cyan)">"online"</b><br>
+        baterie: <b style="color:var(--gold)">97%</b> · motoare: <b style="color:var(--gold)">6/6</b>
       </div>
       <div class="hero-hint"><div class="mouse"></div>DERULEAZĂ</div>
     </section>
@@ -70,8 +69,8 @@
     <!-- Bandă derulantă -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span><b>✦</b>Machine Learning</span><span><b>✦</b>Rețele Neuronale</span><span><b>✦</b>Deep Learning</span><span><b>✦</b>Fintech</span><span><b>✦</b>Big Data</span><span><b>✦</b>Viziune Computerizată</span><span><b>✦</b>NLP</span><span><b>✦</b>Trading Algoritmic</span>
-        <span><b>✦</b>Machine Learning</span><span><b>✦</b>Rețele Neuronale</span><span><b>✦</b>Deep Learning</span><span><b>✦</b>Fintech</span><span><b>✦</b>Big Data</span><span><b>✦</b>Viziune Computerizată</span><span><b>✦</b>NLP</span><span><b>✦</b>Trading Algoritmic</span>
+        <span><b>✦</b>Roboți industriali</span><span><b>✦</b>Senzori</span><span><b>✦</b>Servomotoare</span><span><b>✦</b>Drone</span><span><b>✦</b>Rovere</span><span><b>✦</b>Roboți umanoizi</span><span><b>✦</b>Microcontrolere</span><span><b>✦</b>Automatizare</span>
+        <span><b>✦</b>Roboți industriali</span><span><b>✦</b>Senzori</span><span><b>✦</b>Servomotoare</span><span><b>✦</b>Drone</span><span><b>✦</b>Rovere</span><span><b>✦</b>Roboți umanoizi</span><span><b>✦</b>Microcontrolere</span><span><b>✦</b>Automatizare</span>
       </div>
     </div>
 
@@ -79,15 +78,15 @@
     <section>
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">AI în cifre</span>
-          <h2>O tehnologie care <span class="grad-text">crește exponențial</span></h2>
-          <p class="lead">Câteva date care arată cât de repede se dezvoltă inteligența artificială (valori aproximative, cu scop educativ).</p>
+          <span class="eyebrow">Robotica în cifre</span>
+          <h2>Roboții sunt <span class="grad-text">peste tot</span></h2>
+          <p class="lead">Câteva repere despre istoria și răspândirea roboților (valori aproximative, cu scop educativ).</p>
         </div>
         <div class="stats">
-          <div class="card stat reveal" data-tilt><div class="stat-num grad-text" data-count="1956">0</div><div class="stat-label">anul în care s-a născut termenul „AI”</div></div>
-          <div class="card stat reveal delay-1" data-tilt><div class="stat-num grad-text" data-count="80" data-suffix="%">0</div><div class="stat-label">din tranzacțiile bursiere sunt automatizate</div></div>
-          <div class="card stat reveal delay-2" data-tilt><div class="stat-num grad-text" data-count="175" data-suffix=" mld">0</div><div class="stat-label">parametri într-un model lingvistic mare (GPT‑3)</div></div>
-          <div class="card stat reveal delay-3" data-tilt><div class="stat-num gold-text" data-count="24" data-suffix="/7">0</div><div class="stat-label">funcționare — AI-ul nu doarme niciodată</div></div>
+          <div class="card stat reveal" data-tilt><div class="stat-num grad-text" data-count="1920">0</div><div class="stat-label">anul în care a apărut cuvântul „robot”</div></div>
+          <div class="card stat reveal delay-1" data-tilt><div class="stat-num grad-text" data-count="1961">0</div><div class="stat-label">primul robot industrial într-o fabrică</div></div>
+          <div class="card stat reveal delay-2" data-tilt><div class="stat-num grad-text" data-count="4" data-suffix=" mil+">0</div><div class="stat-label">roboți industriali lucrează azi în fabrici</div></div>
+          <div class="card stat reveal delay-3" data-tilt><div class="stat-num gold-text" data-count="24" data-suffix="/7">0</div><div class="stat-label">funcționare — roboții nu obosesc</div></div>
         </div>
       </div>
     </section>
@@ -101,29 +100,29 @@
         </div>
         <div class="grid grid-3">
           <a href="informatii.html" class="card reveal" data-tilt>
-            <div class="card-icon">🧠</div><h3 style="color:var(--text)">Informații</h3>
-            <p>Istoria AI-ului, tipurile de învățare automată și un demo interactiv cu o rețea neuronală reală.</p>
+            <div class="card-icon">⚙️</div><h3 style="color:var(--text)">Informații</h3>
+            <p>Ce este un robot, din ce componente e format, tipuri de roboți, istorie și un braț robotic pe care îl controlezi tu.</p>
           </a>
-          <a href="finante.html" class="card reveal delay-1" data-tilt>
-            <div class="card-icon">📈</div><h3 style="color:var(--text)">AI &amp; Finanțe</h3>
-            <p>Grafic bursier „live” cu predicții, calculator de investiții și aplicațiile AI în bănci.</p>
+          <a href="aplicatii.html" class="card reveal delay-1" data-tilt>
+            <div class="card-icon">🏭</div><h3 style="color:var(--text)">Aplicații</h3>
+            <p>Roboții în industrie, medicină, spațiu și acasă, plus un configurator în care îți construiești propriul robot.</p>
           </a>
           <a href="galerie.html" class="card reveal delay-2" data-tilt>
             <div class="card-icon">🖼️</div><h3 style="color:var(--text)">Galerie</h3>
-            <p>Imagini generate prin cod, cu filtre pe categorii și vizualizare pe tot ecranul.</p>
+            <p>12 imagini cu roboți, generate prin cod, cu filtre pe categorii și vizualizare pe tot ecranul.</p>
           </a>
           <a href="laborator-3d.html" class="card reveal" data-tilt>
             <div class="card-icon">🧊</div><h3 style="color:var(--text)">Laborator 3D</h3>
-            <p>Șase obiecte 3D interactive: rotește-le, schimbă-le culoarea și fă capturi de ecran.</p>
+            <p>Șase roboți 3D animați: robot asistent, braț industrial, rover, dronă, angrenaj și câine robot.</p>
           </a>
-          <a href="quiz.html" class="card reveal delay-1" data-tilt>
-            <div class="card-icon">🎯</div><h3 style="color:var(--text)">Quiz</h3>
-            <p>Testează-ți cunoștințele: 10 întrebări, cronometru, sunete și confetti la final.</p>
-          </a>
-          <a href="contact.html" class="card reveal delay-2" data-tilt>
+          <a href="contact.html" class="card reveal delay-1" data-tilt>
             <div class="card-icon">✉️</div><h3 style="color:var(--text)">Contact</h3>
             <p>Formular cu validare în timp real, întrebări frecvente și date de contact.</p>
           </a>
+          <div class="card reveal delay-2" data-tilt>
+            <div class="card-icon">🔊</div><h3>Efecte interactive</h3>
+            <p>Animații la derulare, sunete la click, cursor personalizat și obiecte 3D pe care le poți roti.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -133,18 +132,18 @@
       <div class="container split">
         <div class="reveal from-left">
           <span class="eyebrow">Despre proiect</span>
-          <h2>Când <span class="grad-text">datele</span> întâlnesc <span class="gold-text">banii</span></h2>
-          <p class="lead">Inteligența artificială nu mai este science-fiction. Ea recomandă filmele pe care le vedem, traduce texte instant, conduce mașini și gestionează miliarde de euro pe piețele financiare.</p>
+          <h2>Mașini care <span class="grad-text">simt</span>, <span class="gold-text">gândesc</span> și acționează</h2>
+          <p class="lead">Un robot este o mașină programabilă care își percepe mediul prin senzori, ia decizii cu ajutorul unui program și acționează prin motoare. Roboții preiau munca grea, repetitivă sau periculoasă pentru oameni.</p>
           <ul class="check-list">
             <li>Conținut educativ, structurat pe mai multe pagini</li>
-            <li>Grafică 3D în timp real cu WebGL (Three.js)</li>
-            <li>Muzică originală și efecte sonore generate din cod</li>
+            <li>Roboți 3D în timp real, creați cu WebGL (Three.js)</li>
+            <li>Simulări: braț robotic și configurator de robot</li>
             <li>Design responsive — funcționează pe telefon, tabletă și PC</li>
           </ul>
-          <a href="finante.html" class="btn btn-gold">Vezi AI în finanțe →</a>
+          <a href="aplicatii.html" class="btn btn-gold">Vezi unde lucrează roboții →</a>
         </div>
         <div class="img-frame reveal from-right" data-tilt>
-          <img src="assets/img/bursa-ai.jpg" alt="Grafic bursier cu predicție realizată de AI" loading="lazy">
+          <img src="assets/img/brat-robotic.jpg" alt="Braț robotic industrial" loading="lazy">
         </div>
       </div>
     </section>
@@ -153,13 +152,13 @@
       <div class="container split reverse">
         <div class="reveal from-right">
           <span class="eyebrow">Cum funcționează</span>
-          <h2>Un creier făcut din <span class="grad-text">matematică</span></h2>
-          <p class="lead">O rețea neuronală artificială primește numere la intrare, le înmulțește cu „ponderi”, le adună și le trece prin funcții de activare. Prin antrenament pe milioane de exemple, ponderile se ajustează până când rețeaua dă răspunsuri corecte.</p>
-          <p style="margin:18px 0 26px;color:var(--muted)">Pe pagina <b style="color:var(--text)">Informații</b> poți modifica tu însuți intrările unei rețele și vedea cum se schimbă rezultatul în timp real.</p>
-          <a href="informatii.html#demo" class="btn">Încearcă demo-ul</a>
+          <h2>Senzori → Program → <span class="grad-text">Motoare</span></h2>
+          <p class="lead">Orice robot repetă continuu trei pași: <b>citește</b> informații de la senzori (distanță, lumină, atingere), <b>decide</b> ce are de făcut cu ajutorul programului din microcontroler și <b>acționează</b> prin motoare, roți sau brațe.</p>
+          <p style="margin:18px 0 26px;color:var(--muted)">Pe pagina <b style="color:var(--text)">Informații</b> poți comanda chiar tu un braț robotic și poți vedea cum se calculează poziția lui.</p>
+          <a href="informatii.html#demo" class="btn">Încearcă brațul robotic</a>
         </div>
         <div class="img-frame reveal from-left" data-tilt>
-          <img src="assets/img/retea-neuronala.jpg" alt="Ilustrație a unei rețele neuronale" loading="lazy">
+          <img src="assets/img/robot-umanoid.jpg" alt="Robot umanoid" loading="lazy">
         </div>
       </div>
     </section>
@@ -168,9 +167,9 @@
     <section>
       <div class="container">
         <div class="cta reveal zoom">
-          <h2 class="glitch" data-text="Ești pregătit pentru viitor?">Ești pregătit pentru viitor?</h2>
-          <p class="lead" style="max-width:600px;margin:0 auto 30px">Pornește muzica din colțul din dreapta jos 🎵, apoi pune-ți cunoștințele la încercare în quiz-ul nostru.</p>
-          <a href="quiz.html" class="btn">Începe quiz-ul 🎯</a>
+          <h2 class="glitch" data-text="Construiește-ți propriul robot!">Construiește-ți propriul robot!</h2>
+          <p class="lead" style="max-width:600px;margin:0 auto 30px">Alege șasiul, senzorii și bateria, iar configuratorul îți calculează greutatea, autonomia și costul estimat.</p>
+          <a href="aplicatii.html#configurator" class="btn">Deschide configuratorul 🔧</a>
         </div>
       </div>
     </section>
@@ -181,35 +180,35 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html" class="logo"><span class="logo-mark">AI</span>NEXUS</a>
-          <p style="margin-top:14px">Site educativ despre inteligența artificială și finanțe, realizat ca lucrare pentru examenul de atestat profesional la informatică.</p>
+          <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" fill="#05060f"/><circle cx="9" cy="13" r="2" fill="#00e5ff"/><circle cx="15" cy="13" r="2" fill="#00e5ff"/><rect x="11" y="2" width="2" height="5" fill="#05060f"/></svg></span>NEXUS</a>
+          <p style="margin-top:14px">Site educativ despre roboți și robotică, realizat ca lucrare pentru examenul de atestat profesional la informatică.</p>
         </div>
         <div>
           <h4>Pagini</h4>
           <ul>
             <li><a href="index.html">Acasă</a></li>
             <li><a href="informatii.html">Informații</a></li>
-            <li><a href="finante.html">AI &amp; Finanțe</a></li>
-            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="aplicatii.html">Aplicații</a></li>
           </ul>
         </div>
         <div>
           <h4>Interactiv</h4>
           <ul>
+            <li><a href="galerie.html">Galerie</a></li>
             <li><a href="laborator-3d.html">Laborator 3D</a></li>
-            <li><a href="quiz.html">Quiz</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span class="year">2026</span> NEXUS·AI — Proiect atestat informatică</span>
+        <span>© <span class="year">2026</span> NEXUS Robotics — Proiect atestat informatică</span>
         <span class="mono">HTML5 · CSS3 · JavaScript · Three.js · Web Audio</span>
       </div>
     </div>
   </footer>
 
   <script src="js/lib/three.min.js"></script>
+  <script src="js/robot-parts.js"></script>
   <script src="js/main.js"></script>
   <script src="js/hero3d.js"></script>
 </body>

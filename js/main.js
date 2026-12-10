@@ -1,10 +1,9 @@
 /* =========================================================
-   NEXUS·AI — script comun pentru toate paginile
+   NEXUS Robotics — script comun pentru toate paginile
    - ecran de încărcare, meniu, efecte la scroll
    - cursor personalizat, fundal cu particule
-   - player de muzică (continuă între pagini)
    - efecte sonore generate cu Web Audio API
-   - chat-bot demonstrativ, notificări, contoare
+   - notificări, contoare, efect mașină de scris
    ========================================================= */
 (function () {
   'use strict';
@@ -51,72 +50,7 @@
 
   // Contextul audio poate porni doar după o interacțiune a utilizatorului
   ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
-    window.addEventListener(ev, () => { SFX.init(); Music.resumeIfWanted(); }, { passive: true }));
-
-  /* ================= PLAYER MUZICĂ ================= */
-  const TRACKS = [
-    { title: 'Neural Dreams', tag: 'Tema AI · 96 BPM', src: 'assets/audio/neural-dreams.mp3' },
-    { title: 'Algorithmic Market', tag: 'Tema Finanțe · 118 BPM', src: 'assets/audio/algorithmic-market.mp3' }
-  ];
-  const Music = {
-    audio: new Audio(),
-    state: store.get('nexus-music', { track: 0, time: 0, playing: false, vol: 0.45 }),
-    el: null,
-    build() {
-      const p = document.createElement('div');
-      p.className = 'player';
-      p.innerHTML = `
-        <button class="player-btn" id="mp-play" title="Pornește / oprește muzica" aria-label="Muzică">▶</button>
-        <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="player-info"><b id="mp-title"></b><small id="mp-tag"></small></div>
-        <button class="player-btn small" id="mp-next" title="Piesa următoare" aria-label="Următoarea">⏭</button>
-        <input type="range" id="mp-vol" min="0" max="1" step="0.01" title="Volum" aria-label="Volum">
-        <div class="player-progress"><div id="mp-prog"></div></div>`;
-      document.body.appendChild(p);
-      this.el = p;
-      this.audio.loop = true;
-      this.audio.preload = 'auto';
-      this.load(this.state.track, this.state.time);
-      this.audio.volume = this.state.vol;
-      $('#mp-vol').value = this.state.vol;
-      $('#mp-play').onclick = () => this.toggle();
-      $('#mp-next').onclick = () => { this.load((this.state.track + 1) % TRACKS.length, 0); this.play(); };
-      $('#mp-vol').oninput = e => { this.audio.volume = this.state.vol = +e.target.value; this.save(); };
-      this.audio.addEventListener('timeupdate', () => {
-        if (this.audio.duration) $('#mp-prog').style.width = (this.audio.currentTime / this.audio.duration * 100) + '%';
-        this.state.time = this.audio.currentTime;
-        if (Math.random() < 0.2) this.save();
-      });
-      window.addEventListener('pagehide', () => { this.state.time = this.audio.currentTime; this.save(); });
-      // dacă muzica mergea pe pagina anterioară, încercăm să o continuăm
-      if (this.state.playing) this.play(true);
-    },
-    load(i, time) {
-      this.state.track = i;
-      const t = TRACKS[i];
-      this.audio.src = t.src;
-      $('#mp-title').textContent = t.title;
-      $('#mp-tag').textContent = t.tag;
-      if (time) this.audio.addEventListener('loadedmetadata', () => { try { this.audio.currentTime = time; } catch (e) { } }, { once: true });
-      this.save();
-    },
-    play(silentFail) {
-      const pr = this.audio.play();
-      const ok = () => { this.state.playing = true; this.ui(); this.save(); };
-      if (pr && pr.then) pr.then(ok).catch(() => { this.blocked = true; this.ui(); if (!silentFail) toast('Apasă din nou pentru a porni muzica 🎵'); });
-      else ok();
-    },
-    pause() { this.audio.pause(); this.state.playing = false; this.ui(); this.save(); },
-    toggle() { if (this.audio.paused) { this.blocked = false; this.play(); } else this.pause(); },
-    resumeIfWanted() { if (this.blocked && this.state.playing && this.audio.paused) { this.blocked = false; this.play(true); } },
-    ui() {
-      const playing = !this.audio.paused;
-      this.el.classList.toggle('playing', playing);
-      $('#mp-play').textContent = playing ? '❚❚' : '▶';
-    },
-    save() { store.set('nexus-music', this.state); }
-  };
-  window.NexusMusic = Music;
+    window.addEventListener(ev, () => SFX.init(), { passive: true }));
 
   /* ================= NOTIFICĂRI ================= */
   function toast(msg, type = 'info', ms = 3200) {
@@ -225,7 +159,6 @@
     $$('a[href$=".html"]').forEach(a => a.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || a.target === '_blank') return;
       e.preventDefault();
-      Music.state.time = Music.audio.currentTime; Music.save();
       document.body.classList.add('page-leave');
       setTimeout(() => { location.href = a.getAttribute('href'); }, 300);
     }));
@@ -271,57 +204,7 @@
       requestAnimationFrame(draw);
     })();
 
-    /* ---------- Player + chat-bot ---------- */
-    Music.build();
-    buildBot();
-
     /* ---------- Anul curent în subsol ---------- */
     $$('.year').forEach(y => y.textContent = new Date().getFullYear());
   });
-
-  /* ================= CHAT-BOT DEMONSTRATIV (bazat pe reguli) ================= */
-  function buildBot() {
-    const b = document.createElement('div'); b.className = 'bot';
-    b.innerHTML = `
-      <div class="bot-window" role="dialog" aria-label="Asistent NEXUS">
-        <div class="bot-head"><i></i> NEXUS Bot <small style="color:var(--muted);font-weight:400">· asistent demo</small></div>
-        <div class="bot-msgs"></div>
-        <form class="bot-form"><input placeholder="Scrie o întrebare..." aria-label="Mesaj"><button>➤</button></form>
-      </div>
-      <button class="bot-toggle" title="Discută cu NEXUS Bot" aria-label="Deschide chat">🤖</button>`;
-    document.body.appendChild(b);
-    const msgs = $('.bot-msgs', b), input = $('input', b);
-    const KB = [
-      [/salut|buna|bună|hello|hei|hey/i, 'Salut! 👋 Sunt NEXUS Bot. Întreabă-mă despre AI, rețele neuronale, finanțe sau despre site.'],
-      [/ce (este|e) (ai|inteligen)/i, 'Inteligența artificială este ramura informaticii care creează sisteme capabile să învețe din date, să recunoască tipare și să ia decizii.'],
-      [/re(t|ț)e(a|le) neuronal/i, 'O rețea neuronală este formată din straturi de „neuroni” artificiali. Fiecare conexiune are o pondere, iar rețeaua învață ajustând aceste ponderi. Încearcă demo-ul din pagina Informații!'],
-      [/machine learning|învățare automată|invatare automata|ml\b/i, 'Machine Learning = algoritmi care învață din exemple, fără a fi programați explicit pentru fiecare caz.'],
-      [/finan|bani|burs|invest|actiun|acțiun/i, 'AI-ul este folosit în finanțe pentru detectarea fraudelor, tranzacționare algoritmică, scoring de credit și consultanță automată. Vezi pagina „AI & Finanțe”.'],
-      [/3d|three|obiect/i, 'Obiectele 3D sunt create cu biblioteca Three.js (WebGL). Mergi în „Laborator 3D” ca să le rotești cu mouse-ul.'],
-      [/muzic|sunet|melodi/i, 'Muzica este originală, compusă cu Web Audio API. Folosește playerul din colțul din dreapta jos 🎵'],
-      [/quiz|test|întreb|intreb/i, 'Pagina Quiz are 10 întrebări despre AI și finanțe, cu cronometru și scor. Mult succes!'],
-      [/contact|email|mesaj/i, 'Poți trimite un mesaj din pagina Contact. Formularul are validare în timp real.'],
-      [/mul(t|ț)umesc|mersi|thanks/i, 'Cu plăcere! 😊'],
-      [/cine (e|este|esti|ești)|autor|cine a făcut/i, 'Site-ul a fost realizat ca proiect pentru atestatul la informatică, folosind HTML5, CSS3 și JavaScript.']
-    ];
-    const add = (txt, who) => { const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = txt; msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m; };
-    let greeted = false;
-    $('.bot-toggle', b).onclick = () => {
-      b.classList.toggle('open');
-      if (!greeted) { greeted = true; setTimeout(() => add('Salut! Sunt asistentul virtual al site-ului. Cu ce te pot ajuta? 🤖', 'bot-m'), 300); }
-      if (b.classList.contains('open')) setTimeout(() => input.focus(), 300);
-    };
-    $('form', b).onsubmit = e => {
-      e.preventDefault();
-      const q = input.value.trim(); if (!q) return;
-      add(q, 'user-m'); input.value = ''; SFX.pop();
-      const typing = add('NEXUS scrie...', 'bot-m typing');
-      const hit = KB.find(([re]) => re.test(q));
-      setTimeout(() => {
-        typing.remove();
-        add(hit ? hit[1] : 'Interesantă întrebare! Sunt doar un bot demonstrativ bazat pe reguli, dar găsești multe răspunsuri în pagina Informații.', 'bot-m');
-        SFX.tone(1200, 0.1, 'sine', 0.05);
-      }, 700 + Math.random() * 600);
-    };
-  }
 })();

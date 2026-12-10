@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ce este inteligența artificială: istorie, tipuri de învățare automată și demo cu o rețea neuronală.">
-  <title>NEXUS·AI — Informații</title>
+  <meta name="description" content="Ce este un robot: componente, tipuri de roboți, istoria roboticii și un braț robotic interactiv.">
+  <title>NEXUS Robotics — Informații</title>
+  <meta name="claude:search" content="Site educativ în limba română despre roboți și robotică, cu șase pagini: acasă, informații, aplicații, galerie, laborator 3D și contact. Vizitatorul rotește roboți 3D, controlează un braț robotic, își configurează propriul robot și vede o galerie de imagini. Temă întunecată, neon cyan și violet, stil futurist.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
@@ -16,21 +17,20 @@
   <div id="loader">
     <div>
       <div class="loader-core"><span></span><span></span><span></span></div>
-      <div class="loader-text">INIȚIALIZARE AI</div>
+      <div class="loader-text">PORNIRE SISTEME</div>
     </div>
   </div>
 
   <!-- Bara de navigație -->
   <header class="navbar">
     <nav class="nav-inner">
-      <a href="index.html" class="logo"><span class="logo-mark">AI</span>NEXUS</a>
+      <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" fill="#05060f"/><circle cx="9" cy="13" r="2" fill="#00e5ff"/><circle cx="15" cy="13" r="2" fill="#00e5ff"/><rect x="11" y="2" width="2" height="5" fill="#05060f"/></svg></span>NEXUS</a>
       <ul class="nav-links">
         <li><a href="index.html" data-page="acasa">Acasă</a></li>
         <li><a href="informatii.html" data-page="informatii">Informații</a></li>
-        <li><a href="finante.html" data-page="finante">AI &amp; Finanțe</a></li>
+        <li><a href="aplicatii.html" data-page="aplicatii">Aplicații</a></li>
         <li><a href="galerie.html" data-page="galerie">Galerie</a></li>
         <li><a href="laborator-3d.html" data-page="laborator">Laborator 3D</a></li>
-        <li><a href="quiz.html" data-page="quiz">Quiz</a></li>
         <li><a href="contact.html" data-page="contact">Contact</a></li>
       </ul>
       <div class="nav-tools">
@@ -44,147 +44,156 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">Acasă</a> / Informații</div>
-        <h1 class="reveal">Totul despre <span class="grad-text">Inteligența Artificială</span></h1>
-        <p class="lead reveal delay-1">De la testul lui Turing la modelele care scriu, desenează și compun muzică — o călătorie prin conceptele, istoria și tehnologiile care stau la baza AI.</p>
+        <h1 class="reveal">Totul despre <span class="grad-text">roboți</span></h1>
+        <p class="lead reveal delay-1">De la cavalerul mecanic al lui Leonardo da Vinci la roverele de pe Marte — află ce este un robot, din ce este construit și cum se mișcă.</p>
       </div>
     </section>
 
-    <!-- Ce este AI -->
+    <!-- Ce este un robot -->
     <section style="padding-top:20px">
       <div class="container split">
         <div class="reveal from-left">
           <span class="eyebrow">Definiție</span>
-          <h2>Ce este <span class="grad-text">AI</span>?</h2>
-          <p class="lead">Inteligența artificială (AI — <i>Artificial Intelligence</i>) este domeniul informaticii care se ocupă cu realizarea de programe capabile să îndeplinească sarcini care, în mod normal, necesită inteligență umană.</p>
+          <h2>Ce este un <span class="grad-text">robot</span>?</h2>
+          <p class="lead">Un robot este o mașină programabilă, capabilă să execute automat o serie de acțiuni. El își percepe mediul prin <b>senzori</b>, prelucrează informațiile cu ajutorul unui <b>program</b> și acționează asupra lumii prin <b>motoare</b>.</p>
           <ul class="check-list">
-            <li><b style="color:var(--text)">Percepție</b> — recunoașterea imaginilor, a sunetelor și a vocii</li>
-            <li><b style="color:var(--text)">Învățare</b> — îmbunătățirea performanței pe baza experienței (datelor)</li>
-            <li><b style="color:var(--text)">Raționament</b> — luarea de decizii și rezolvarea problemelor</li>
-            <li><b style="color:var(--text)">Limbaj</b> — înțelegerea și generarea textului în limbaj natural</li>
+            <li><b style="color:var(--text)">Percepe</b> — măsoară distanțe, lumină, temperatură, atingere</li>
+            <li><b style="color:var(--text)">Decide</b> — programul compară datele și alege acțiunea</li>
+            <li><b style="color:var(--text)">Acționează</b> — se deplasează, apucă obiecte, sudează, vopsește</li>
+            <li><b style="color:var(--text)">Repetă</b> — ciclul se reia de zeci sau sute de ori pe secundă</li>
           </ul>
+          <p style="color:var(--muted)">Cuvântul „robot” vine din limba cehă (<i>robota</i> = muncă grea) și a fost folosit pentru prima dată de scriitorul Karel Čapek, în piesa de teatru <i>R.U.R.</i> (1920).</p>
         </div>
         <div class="img-frame reveal from-right" data-tilt>
-          <img src="assets/img/creier-digital.jpg" alt="Creier digital format din particule" loading="lazy">
+          <img src="assets/img/robot-asistent.jpg" alt="Robot asistent" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Tipuri de AI (tab-uri) -->
+    <!-- Componente (tab-uri) -->
     <section>
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Ramuri</span>
-          <h2>Domeniile <span class="grad-text">inteligenței artificiale</span></h2>
-          <p class="lead">Apasă pe fiecare categorie pentru a afla mai multe.</p>
+          <span class="eyebrow">Anatomie</span>
+          <h2>Din ce este făcut un <span class="grad-text">robot</span></h2>
+          <p class="lead">Apasă pe fiecare componentă pentru a afla mai multe.</p>
         </div>
         <div class="tabs reveal" role="tablist">
-          <button class="tab-btn active" data-tab="ml">Machine Learning</button>
-          <button class="tab-btn" data-tab="dl">Deep Learning</button>
-          <button class="tab-btn" data-tab="nlp">Limbaj natural (NLP)</button>
-          <button class="tab-btn" data-tab="cv">Viziune computerizată</button>
-          <button class="tab-btn" data-tab="rob">Robotică</button>
+          <button class="tab-btn active" data-tab="senzori">Senzori</button>
+          <button class="tab-btn" data-tab="controler">Controler</button>
+          <button class="tab-btn" data-tab="actuatori">Motoare</button>
+          <button class="tab-btn" data-tab="energie">Energie</button>
+          <button class="tab-btn" data-tab="structura">Structură</button>
         </div>
         <div class="card reveal" style="padding:40px">
-          <div class="tab-panel active" id="tab-ml">
+          <div class="tab-panel active" id="tab-senzori">
             <div class="split">
               <div>
-                <h3 class="grad-text" style="font-size:1.8rem">Învățarea automată</h3>
-                <p class="lead">Algoritmii de <b>Machine Learning</b> învață reguli direct din exemple, fără ca programatorul să le scrie manual.</p>
+                <h3 class="grad-text" style="font-size:1.8rem">Senzorii — „simțurile” robotului</h3>
+                <p class="lead">Senzorii transformă mărimi din mediul înconjurător în semnale electrice pe care controlerul le poate citi.</p>
                 <ul class="check-list">
-                  <li><b style="color:var(--text)">Supervizată</b> — exemple etichetate (ex: e-mail „spam” / „nu e spam”)</li>
-                  <li><b style="color:var(--text)">Nesupervizată</b> — găsește singură grupuri în date (ex: clienți asemănători)</li>
-                  <li><b style="color:var(--text)">Prin recompensă</b> — învață prin încercare și eroare (ex: jocuri, roboți)</li>
+                  <li><b style="color:var(--text)">Ultrasonic</b> — măsoară distanța prin ecou, ca liliecii</li>
+                  <li><b style="color:var(--text)">Infraroșu și LIDAR</b> — detectează obstacole și desenează harta camerei</li>
+                  <li><b style="color:var(--text)">Cameră video</b> — „ochii” robotului</li>
+                  <li><b style="color:var(--text)">Giroscop și accelerometru</b> — echilibrul și orientarea</li>
+                  <li><b style="color:var(--text)">Senzori de atingere</b> — opresc robotul la contact</li>
                 </ul>
               </div>
-              <div class="img-frame"><img src="assets/img/unde-date.jpg" alt="Unde de date" loading="lazy"></div>
+              <div class="img-frame"><img src="assets/img/robot-aspirator.jpg" alt="Robot aspirator cu senzor LIDAR" loading="lazy"></div>
             </div>
           </div>
-          <div class="tab-panel" id="tab-dl">
+          <div class="tab-panel" id="tab-controler">
             <div class="split">
               <div>
-                <h3 class="grad-text" style="font-size:1.8rem">Învățarea profundă</h3>
-                <p class="lead"><b>Deep Learning</b> folosește rețele neuronale cu foarte multe straturi. Fiecare strat învață trăsături din ce în ce mai abstracte: margini → forme → obiecte.</p>
-                <p style="color:var(--muted);margin-top:14px">Necesită volume mari de date și plăci video (GPU) puternice. Stă la baza asistenților vocali, a traducerii automate și a mașinilor autonome.</p>
+                <h3 class="grad-text" style="font-size:1.8rem">Controlerul — „creierul”</h3>
+                <p class="lead">Un microcontroler (de exemplu o placă Arduino) sau un mini-calculator (de exemplu Raspberry Pi) rulează programul robotului.</p>
+                <p style="color:var(--muted);margin-top:14px">Programul este o buclă infinită: citește senzorii → calculează → trimite comenzi motoarelor. Se scrie de obicei în C/C++ sau Python, folosind structuri <span class="mono" style="color:var(--cyan)">if</span>, <span class="mono" style="color:var(--cyan)">while</span> și funcții — exact ca la ora de informatică.</p>
               </div>
-              <div class="img-frame"><img src="assets/img/retea-neuronala.jpg" alt="Rețea neuronală profundă" loading="lazy"></div>
+              <div class="img-frame"><img src="assets/img/placa-circuit.jpg" alt="Placa de control a robotului" loading="lazy"></div>
             </div>
           </div>
-          <div class="tab-panel" id="tab-nlp">
+          <div class="tab-panel" id="tab-actuatori">
             <div class="split">
               <div>
-                <h3 class="grad-text" style="font-size:1.8rem">Procesarea limbajului natural</h3>
-                <p class="lead"><b>NLP</b> permite calculatoarelor să înțeleagă și să genereze limbaj uman: chatbot-uri, traducere, rezumate, analiza sentimentelor.</p>
-                <p style="color:var(--muted);margin-top:14px">Modelele lingvistice mari (LLM) sunt antrenate pe miliarde de cuvinte și prezic, cuvânt cu cuvânt, cea mai probabilă continuare a unui text. Încearcă botul NEXUS din colțul stânga-jos!</p>
+                <h3 class="grad-text" style="font-size:1.8rem">Actuatorii — „mușchii”</h3>
+                <p class="lead">Actuatorii transformă energia electrică în mișcare.</p>
+                <ul class="check-list">
+                  <li><b style="color:var(--text)">Motor de curent continuu</b> — rotește roțile</li>
+                  <li><b style="color:var(--text)">Servomotor</b> — se oprește exact la unghiul cerut (brațe, articulații)</li>
+                  <li><b style="color:var(--text)">Motor pas cu pas</b> — mișcări foarte precise (imprimante 3D)</li>
+                  <li><b style="color:var(--text)">Pistoane hidraulice și pneumatice</b> — forță mare</li>
+                </ul>
+                <p style="color:var(--muted)">Roțile dințate transmit mișcarea și schimbă viteza și forța motorului.</p>
               </div>
-              <div class="img-frame"><img src="assets/img/chatbot.jpg" alt="Conversație cu un chatbot" loading="lazy"></div>
+              <div class="img-frame"><img src="assets/img/roti-dintate.jpg" alt="Roți dințate" loading="lazy"></div>
             </div>
           </div>
-          <div class="tab-panel" id="tab-cv">
+          <div class="tab-panel" id="tab-energie">
             <div class="split">
               <div>
-                <h3 class="grad-text" style="font-size:1.8rem">Viziunea computerizată</h3>
-                <p class="lead"><b>Computer Vision</b> învață calculatorul să „vadă”: recunoaștere facială, detectarea obiectelor, citirea textului din imagini, diagnostic medical din radiografii.</p>
-                <p style="color:var(--muted);margin-top:14px">O imagine este pentru calculator doar o matrice de numere (pixeli). Rețelele convoluționale (CNN) caută tipare în aceste matrice.</p>
+                <h3 class="grad-text" style="font-size:1.8rem">Sursa de energie</h3>
+                <p class="lead">Roboții mobili folosesc acumulatori (Li‑ion, LiPo), cei industriali sunt legați la rețeaua electrică, iar roverele spațiale folosesc panouri solare sau generatoare nucleare.</p>
+                <p style="color:var(--muted);margin-top:14px">Capacitatea bateriei se măsoară în mAh sau Wh și stabilește <b>autonomia</b> — cât timp poate lucra robotul fără reîncărcare. Încearcă și configuratorul din pagina Aplicații!</p>
               </div>
-              <div class="img-frame"><img src="assets/img/ochi-ai.jpg" alt="Ochi artificial cu detectare de obiecte" loading="lazy"></div>
+              <div class="img-frame"><img src="assets/img/drona.jpg" alt="Dronă cu acumulator" loading="lazy"></div>
             </div>
           </div>
-          <div class="tab-panel" id="tab-rob">
+          <div class="tab-panel" id="tab-structura">
             <div class="split">
               <div>
-                <h3 class="grad-text" style="font-size:1.8rem">Robotica inteligentă</h3>
-                <p class="lead">Roboții moderni combină senzori, motoare și AI pentru a se orienta, a manipula obiecte și a colabora cu oamenii.</p>
-                <p style="color:var(--muted);margin-top:14px">Exemple: roboți din depozite, aspiratoare inteligente, drone de livrare, roboți chirurgicali și asistenți virtuali.</p>
+                <h3 class="grad-text" style="font-size:1.8rem">Structura mecanică</h3>
+                <p class="lead">Scheletul robotului — șasiu, brațe, roți, șenile sau picioare — este proiectat în programe de desen tehnic (CAD) și realizat din aluminiu, oțel, plastic sau fibră de carbon.</p>
+                <p style="color:var(--muted);margin-top:14px">Numărul de mișcări independente ale unui robot se numește <b>grade de libertate</b>. Un braț industrial are de obicei 6 grade de libertate, la fel ca brațul uman de la umăr la încheietură.</p>
               </div>
-              <div class="img-frame"><img src="assets/img/robot-asistent.jpg" alt="Robot asistent" loading="lazy"></div>
+              <div class="img-frame"><img src="assets/img/schita-robot.jpg" alt="Schiță tehnică a unui robot" loading="lazy"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Concepte (carduri flip) -->
+    <!-- Tipuri de roboți (carduri flip) -->
     <section>
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Dicționar</span>
-          <h2>Concepte <span class="grad-text">cheie</span></h2>
+          <span class="eyebrow">Clasificare</span>
+          <h2>Tipuri de <span class="grad-text">roboți</span></h2>
           <p class="lead">Treci cu mouse-ul (sau atinge) cardurile pentru a le întoarce.</p>
         </div>
         <div class="grid grid-3">
-          <div class="flip reveal"><div class="flip-inner"><div class="flip-face"><div class="big">📊</div><h3>Date</h3></div><div class="flip-face flip-back"><h3>Date</h3><p>„Combustibilul” AI-ului: texte, imagini, numere. Cu cât sunt mai multe și mai curate, cu atât modelul învață mai bine.</p></div></div></div>
-          <div class="flip reveal delay-1"><div class="flip-inner"><div class="flip-face"><div class="big">⚙️</div><h3>Algoritm</h3></div><div class="flip-face flip-back"><h3>Algoritm</h3><p>O succesiune finită de pași bine definiți care rezolvă o problemă. În AI, algoritmul descrie cum învață modelul.</p></div></div></div>
-          <div class="flip reveal delay-2"><div class="flip-inner"><div class="flip-face"><div class="big">🧩</div><h3>Model</h3></div><div class="flip-face flip-back"><h3>Model</h3><p>Rezultatul antrenării: o funcție matematică cu milioane de parametri care transformă intrările în predicții.</p></div></div></div>
-          <div class="flip reveal"><div class="flip-inner"><div class="flip-face"><div class="big">🏋️</div><h3>Antrenare</h3></div><div class="flip-face flip-back"><h3>Antrenare</h3><p>Procesul prin care modelul își ajustează ponderile ca să reducă eroarea, folosind metoda gradientului descendent.</p></div></div></div>
-          <div class="flip reveal delay-1"><div class="flip-inner"><div class="flip-face"><div class="big">🔮</div><h3>Predicție</h3></div><div class="flip-face flip-back"><h3>Predicție</h3><p>Răspunsul dat de model pentru date noi, pe care nu le-a mai văzut: un preț, o categorie, un cuvânt următor.</p></div></div></div>
-          <div class="flip reveal delay-2"><div class="flip-inner"><div class="flip-face"><div class="big">⚖️</div><h3>Bias (părtinire)</h3></div><div class="flip-face flip-back"><h3>Bias</h3><p>Dacă datele de antrenare sunt dezechilibrate, modelul poate lua decizii nedrepte. De aceea AI-ul trebuie verificat etic.</p></div></div></div>
+          <div class="flip reveal"><div class="flip-inner"><div class="flip-face"><div class="big">🦾</div><h3>Industriali</h3></div><div class="flip-face flip-back"><h3>Industriali</h3><p>Brațe fixe care sudează, vopsesc și asamblează mașini, telefoane sau alimente, cu o precizie de sutimi de milimetru.</p></div></div></div>
+          <div class="flip reveal delay-1"><div class="flip-inner"><div class="flip-face"><div class="big">🚗</div><h3>Mobili</h3></div><div class="flip-face flip-back"><h3>Mobili</h3><p>Se deplasează pe roți sau șenile: roboți de depozit, aspiratoare robot, roboți de livrare.</p></div></div></div>
+          <div class="flip reveal delay-2"><div class="flip-inner"><div class="flip-face"><div class="big">🤖</div><h3>Umanoizi</h3></div><div class="flip-face flip-back"><h3>Umanoizi</h3><p>Au formă asemănătoare omului — cap, trunchi, brațe și picioare — și pot folosi unelte făcute pentru oameni.</p></div></div></div>
+          <div class="flip reveal"><div class="flip-inner"><div class="flip-face"><div class="big">🏥</div><h3>Medicali</h3></div><div class="flip-face flip-back"><h3>Medicali</h3><p>Roboți chirurgicali controlați de medici, exoschelete pentru recuperare și roboți care dezinfectează saloane.</p></div></div></div>
+          <div class="flip reveal delay-1"><div class="flip-inner"><div class="flip-face"><div class="big">🚀</div><h3>Spațiali</h3></div><div class="flip-face flip-back"><h3>Spațiali</h3><p>Rovere care explorează Marte, brațe robotice pe Stația Spațială Internațională și sonde trimise spre alte planete.</p></div></div></div>
+          <div class="flip reveal delay-2"><div class="flip-inner"><div class="flip-face"><div class="big">🚁</div><h3>Aerieni și subacvatici</h3></div><div class="flip-face flip-back"><h3>Aerieni și subacvatici</h3><p>Drone pentru filmări, agricultură și salvare; submarine robot care cercetează adâncurile oceanelor.</p></div></div></div>
         </div>
       </div>
     </section>
 
-    <!-- Demo rețea neuronală -->
+    <!-- Demo braț robotic -->
     <section id="demo">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Demo interactiv</span>
-          <h2>Rețea neuronală <span class="grad-text">în acțiune</span></h2>
-          <p class="lead">O rețea mică (3 → 4 → 1) care estimează dacă un credit bancar ar fi aprobat. Mișcă glisoarele și urmărește cum circulă semnalul prin neuroni.</p>
+          <h2>Comandă un <span class="grad-text">braț robotic</span></h2>
+          <p class="lead">Mișcă glisoarele pentru umăr și cot sau <b>apasă oriunde pe desen</b>: brațul calculează singur unghiurile necesare ca să ajungă acolo.</p>
         </div>
         <div class="nn-demo reveal">
           <div class="card">
-            <div class="control"><label>Venit lunar <b id="v-in0">60%</b></label><input type="range" id="in0" min="0" max="100" value="60"></div>
-            <div class="control"><label>Istoric de plăți <b id="v-in1">75%</b></label><input type="range" id="in1" min="0" max="100" value="75"></div>
-            <div class="control"><label>Datorii existente <b id="v-in2">30%</b></label><input type="range" id="in2" min="0" max="100" value="30"></div>
+            <div class="control"><label>Unghi umăr θ₁ <b id="v-a1">60°</b></label><input type="range" id="a1" min="0" max="180" value="60"></div>
+            <div class="control"><label>Unghi cot θ₂ <b id="v-a2">-70°</b></label><input type="range" id="a2" min="-160" max="160" value="-70"></div>
+            <div class="toggle-row">Gheară închisă <label class="switch"><input type="checkbox" id="grip"><span class="slider"></span></label></div>
             <div class="nn-output">
-              <div>Probabilitate aprobare:</div>
-              <div style="font-size:2rem;font-weight:800" id="nn-prob">—</div>
-              <div id="nn-verdict" style="color:var(--muted)">—</div>
+              <div>Poziția vârfului:</div>
+              <div style="font-size:1.6rem;font-weight:800;color:var(--cyan)" id="arm-pos">—</div>
+              <div id="arm-msg" style="color:var(--muted)">Apasă pe desen pentru a alege o țintă.</div>
             </div>
-            <button class="btn btn-ghost" id="nn-random" style="margin-top:16px;width:100%;justify-content:center">🎲 Client aleatoriu</button>
+            <button class="btn btn-ghost" id="arm-auto" style="margin-top:16px;width:100%;justify-content:center">▶ Demonstrație automată</button>
           </div>
-          <canvas id="nn-canvas" aria-label="Vizualizarea rețelei neuronale"></canvas>
+          <canvas id="arm-canvas" aria-label="Simulare braț robotic"></canvas>
         </div>
-        <p style="text-align:center;color:var(--muted);margin-top:18px;font-size:.9rem">Formula unui neuron: <span class="mono" style="color:var(--cyan)">y = σ(w₁·x₁ + w₂·x₂ + w₃·x₃ + b)</span>, unde σ este funcția sigmoidă.</p>
+        <p style="text-align:center;color:var(--muted);margin-top:18px;font-size:.9rem">Cinematică directă: <span class="mono" style="color:var(--cyan)">x = L₁·cos θ₁ + L₂·cos(θ₁+θ₂)</span>, <span class="mono" style="color:var(--cyan)">y = L₁·sin θ₁ + L₂·sin(θ₁+θ₂)</span></p>
       </div>
     </section>
 
@@ -193,22 +202,39 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Istorie</span>
-          <h2>Cronologia <span class="grad-text">AI</span></h2>
+          <h2>Cronologia <span class="grad-text">roboticii</span></h2>
         </div>
         <div class="timeline">
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1950</div><h3>Testul Turing</h3><p>Alan Turing propune un test: poate o mașină să converseze astfel încât să nu poată fi deosebită de un om?</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1956</div><h3>Conferința de la Dartmouth</h3><p>John McCarthy folosește pentru prima dată termenul „Artificial Intelligence”. Se naște un nou domeniu științific.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1966</div><h3>ELIZA</h3><p>Primul chatbot, creat la MIT, simulează o discuție cu un psiholog folosind reguli simple.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1997</div><h3>Deep Blue</h3><p>Calculatorul IBM îl învinge pe campionul mondial la șah Garry Kasparov.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">2012</div><h3>Revoluția Deep Learning</h3><p>Rețeaua AlexNet câștigă detașat concursul ImageNet de recunoaștere a imaginilor, folosind plăci video.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">2016</div><h3>AlphaGo</h3><p>AI-ul DeepMind îl învinge pe Lee Sedol la Go, un joc considerat mult mai complex decât șahul.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">2022</div><h3>AI generativ pentru toți</h3><p>Chatbot-urile bazate pe modele lingvistice mari ajung la sute de milioane de utilizatori.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year gold-text">Azi</div><h3>AI multimodal și agenți</h3><p>Modelele înțeleg text, imagini, sunet și cod și pot realiza sarcini complexe în mai mulți pași.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1495</div><h3>Cavalerul lui Leonardo</h3><p>Leonardo da Vinci proiectează un cavaler mecanic în armură, acționat de scripeți și cabluri, care se putea ridica și mișca brațele.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1920</div><h3>Se naște cuvântul „robot”</h3><p>Karel Čapek scrie piesa <i>R.U.R.</i> despre muncitori artificiali. Cuvântul fusese sugerat de fratele său, Josef.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1942</div><h3>Legile roboticii</h3><p>Scriitorul Isaac Asimov formulează cele trei legi ale roboticii, devenite celebre în literatură și film.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1961</div><h3>Unimate</h3><p>Primul robot industrial începe lucrul la o fabrică de mașini General Motors, manipulând piese fierbinți.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1997</div><h3>Sojourner pe Marte</h3><p>Primul rover care se deplasează pe o altă planetă, în cadrul misiunii NASA Mars Pathfinder.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year grad-text">2000</div><h3>ASIMO</h3><p>Honda prezintă robotul umanoid ASIMO, care putea merge, urca scări și alerga.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">2002</div><h3>Roboți în case</h3><p>Apare robotul aspirator Roomba — milioane de familii au de atunci un robot acasă.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year grad-text">2021</div><h3>Perseverance și Ingenuity</h3><p>Un nou rover ajunge pe Marte, iar elicopterul Ingenuity face primul zbor cu motor pe o altă planetă.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year gold-text">Azi</div><h3>Coboți și umanoizi</h3><p>Roboții colaborativi lucrează lângă oameni fără cuști de protecție, iar roboții umanoizi încep să fie testați în fabrici și depozite.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Avantaje / riscuri + cub 3D CSS -->
+    <!-- Legile roboticii -->
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Isaac Asimov · 1942</span>
+          <h2>Cele trei <span class="grad-text">legi ale roboticii</span></h2>
+          <p class="lead">Au fost scrise pentru povestiri science-fiction, dar inspiră și azi discuțiile despre siguranța roboților.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal" data-tilt><div class="card-icon">1</div><h3>Prima lege</h3><p>Un robot nu are voie să rănească o ființă umană sau, prin neintervenție, să permită ca o ființă umană să fie rănită.</p></div>
+          <div class="card reveal delay-1" data-tilt><div class="card-icon">2</div><h3>A doua lege</h3><p>Un robot trebuie să asculte ordinele date de oameni, cu excepția celor care contrazic prima lege.</p></div>
+          <div class="card reveal delay-2" data-tilt><div class="card-icon">3</div><h3>A treia lege</h3><p>Un robot trebuie să-și protejeze propria existență, atât timp cât asta nu contrazice prima sau a doua lege.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avantaje / provocări + cub 3D CSS -->
     <section>
       <div class="container">
         <div class="section-head reveal">
@@ -219,20 +245,20 @@
           <div class="card reveal from-left">
             <h3 style="color:var(--green)">✔ Avantaje</h3>
             <ul class="check-list">
-              <li>Automatizarea sarcinilor repetitive</li>
-              <li>Diagnostic medical mai rapid</li>
-              <li>Detectarea fraudelor în timp real</li>
-              <li>Acces la educație personalizată</li>
+              <li>Preiau munca grea și periculoasă</li>
+              <li>Precizie și calitate constantă</li>
+              <li>Ajung unde omul nu poate (spațiu, adâncuri)</li>
+              <li>Ajută la operații chirurgicale delicate</li>
             </ul>
           </div>
           <div class="reveal zoom">
             <div class="cube-scene">
               <div class="cube">
-                <div class="cube-face grad-text">DATE</div>
-                <div class="cube-face grad-text">LOGICĂ</div>
-                <div class="cube-face grad-text">MODEL</div>
-                <div class="cube-face grad-text">ETICĂ</div>
-                <div class="cube-face grad-text">AI</div>
+                <div class="cube-face grad-text">SENZORI</div>
+                <div class="cube-face grad-text">MOTOARE</div>
+                <div class="cube-face grad-text">COD</div>
+                <div class="cube-face grad-text">ENERGIE</div>
+                <div class="cube-face grad-text">ROBOT</div>
                 <div class="cube-face grad-text">VIITOR</div>
               </div>
             </div>
@@ -240,9 +266,9 @@
           <div class="card reveal from-right">
             <h3 style="color:var(--red)">⚠ Provocări</h3>
             <ul class="check-list">
-              <li>Confidențialitatea datelor personale</li>
-              <li>Decizii părtinitoare (bias)</li>
-              <li>Știri și imagini false (deepfake)</li>
+              <li>Cost mare de cumpărare și întreținere</li>
+              <li>Siguranța oamenilor din jur</li>
+              <li>Consum de energie și baterii</li>
               <li>Schimbări pe piața muncii</li>
             </ul>
           </div>
@@ -256,29 +282,28 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html" class="logo"><span class="logo-mark">AI</span>NEXUS</a>
-          <p style="margin-top:14px">Site educativ despre inteligența artificială și finanțe, realizat ca lucrare pentru examenul de atestat profesional la informatică.</p>
+          <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" fill="#05060f"/><circle cx="9" cy="13" r="2" fill="#00e5ff"/><circle cx="15" cy="13" r="2" fill="#00e5ff"/><rect x="11" y="2" width="2" height="5" fill="#05060f"/></svg></span>NEXUS</a>
+          <p style="margin-top:14px">Site educativ despre roboți și robotică, realizat ca lucrare pentru examenul de atestat profesional la informatică.</p>
         </div>
         <div>
           <h4>Pagini</h4>
           <ul>
             <li><a href="index.html">Acasă</a></li>
             <li><a href="informatii.html">Informații</a></li>
-            <li><a href="finante.html">AI &amp; Finanțe</a></li>
-            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="aplicatii.html">Aplicații</a></li>
           </ul>
         </div>
         <div>
           <h4>Interactiv</h4>
           <ul>
+            <li><a href="galerie.html">Galerie</a></li>
             <li><a href="laborator-3d.html">Laborator 3D</a></li>
-            <li><a href="quiz.html">Quiz</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span class="year">2026</span> NEXUS·AI — Proiect atestat informatică</span>
+        <span>© <span class="year">2026</span> NEXUS Robotics — Proiect atestat informatică</span>
         <span class="mono">HTML5 · CSS3 · JavaScript · Three.js · Web Audio</span>
       </div>
     </div>

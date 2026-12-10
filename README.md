@@ -1,4 +1,4 @@
-# NEXUS·AI — Inteligența Artificială & Finanțele viitorului
+# NEXUS Robotics — Lumea roboților
 
 Site web realizat pentru **examenul de atestat profesional la informatică**.
 
@@ -11,17 +11,16 @@ Dublu-click pe **`index.html`** (Chrome, Edge sau Firefox). Nu necesită server 
 ## Pagini
 | Pagină | Conținut |
 |---|---|
-| `index.html` | Acasă — scenă 3D interactivă, statistici animate |
-| `informatii.html` | Ce este AI, ramuri, cronologie, demo rețea neuronală |
-| `finante.html` | Grafic bursier simulat cu predicție, calculator dobândă compusă |
-| `galerie.html` | 12 imagini, filtre, lightbox |
-| `laborator-3d.html` | 6 obiecte 3D interactive (Three.js) |
-| `quiz.html` | Quiz cu cronometru, scor și record |
+| `index.html` | Acasă — robot 3D interactiv, roți dințate animate, statistici |
+| `informatii.html` | Ce este un robot, componente, tipuri, cronologie, legile lui Asimov, braț robotic interactiv |
+| `aplicatii.html` | Domenii de utilizare, configurator de robot, carusel de imagini |
+| `galerie.html` | 12 imagini cu roboți, filtre, lightbox |
+| `laborator-3d.html` | 6 roboți 3D animați (Three.js) |
 | `contact.html` | Formular cu validare, FAQ, hartă |
 
 ## Tehnologii
-HTML5 · CSS3 · JavaScript · Three.js (WebGL) · Canvas 2D · Web Audio API
+HTML5 · CSS3 · JavaScript · Three.js (WebGL) · Canvas 2D · Web Audio API (efecte sonore)
 
-Imaginile și muzica sunt originale, generate prin cod (vezi folderul `tools/`).
+Imaginile sunt originale, desenate prin cod (vezi `tools/genereaza-imagini.html`).
 
 Documentația completă: [`DOCUMENTATIE.md`](DOCUMENTATIE.md)

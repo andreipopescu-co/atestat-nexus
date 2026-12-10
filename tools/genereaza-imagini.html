@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ro">
-<head><meta charset="utf-8"><title>Generator imagini galerie (Canvas 2D)</title></head>
+<head><meta charset="utf-8"><title>Generator imagini galerie roboți (Canvas 2D)</title></head>
 <body style="background:#000">
 <canvas id="c" width="1200" height="800"></canvas>
 <script>
@@ -45,45 +45,308 @@ function label(txt) {
 }
 
 const ART = {
-  'retea-neuronala'() {
-    bg('#10204a', '#070b1f', '#020309'); grid('rgba(120,160,255,0.05)');
-    const layers = [5, 8, 10, 8, 4], pts = [];
-    layers.forEach((nr, li) => {
-      const x = 180 + li * 210, arr = [];
-      for (let i = 0; i < nr; i++) arr.push([x, H / 2 + (i - (nr - 1) / 2) * 62]);
-      pts.push(arr);
-    });
-    g.globalCompositeOperation = 'lighter';
-    for (let l = 0; l < pts.length - 1; l++)
-      pts[l].forEach(a => pts[l + 1].forEach(b => {
-        const w = rnd(); const col = w > 0.5 ? '0,229,255' : '178,75,255';
-        g.strokeStyle = `rgba(${col},${0.05 + w * 0.3})`; g.lineWidth = 0.5 + w * 2;
-        g.beginPath(); g.moveTo(...a); g.bezierCurveTo(a[0] + 90, a[1], b[0] - 90, b[1], ...b); g.stroke();
-      }));
-    pts.flat().forEach(([x, y]) => glowDot(x, y, R(5, 9), rnd() > 0.5 ? '0,229,255' : '210,120,255', 0.9));
-    g.globalCompositeOperation = 'source-over'; vignette(); label('// rețea neuronală profundă');
+  // ---- helpers pentru piese de robot ----
+  _limb(x1, y1, x2, y2, w, c1, c2) {
+    const L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1);
+    g.save(); g.translate(x1, y1); g.rotate(a);
+    const gr = g.createLinearGradient(0, -w / 2, 0, w / 2); gr.addColorStop(0, c1); gr.addColorStop(0.45, c2); gr.addColorStop(1, c1);
+    g.fillStyle = gr; g.beginPath(); g.roundRect(-w / 2, -w / 2, L + w, w, w / 2); g.fill();
+    g.restore();
   },
-  'creier-digital'() {
-    bg('#2a0c46', '#0b0620', '#020107'); stars(200);
-    const pts = [];
-    for (let i = 0; i < 1400; i++) {
-      const side = rnd() > 0.5 ? 1 : -1, a = R(0, TAU), r = Math.sqrt(rnd());
-      let x = W / 2 + side * 130 + Math.cos(a) * r * 220, y = H / 2 - 20 + Math.sin(a) * r * 190;
-      x += Math.sin(y * 0.05) * 12; // girusuri
-      if (Math.abs(x - W / 2) < 12) continue;
-      pts.push([x, y]);
+  _joint(x, y, r, col = '#c9d3e6') {
+    const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.4, col); gr.addColorStop(1, '#3a4256');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.fillStyle = '#1b2030'; g.beginPath(); g.arc(x, y, r * 0.35, 0, TAU); g.fill();
+  },
+  _gear(x, y, r, teeth, rot, c1, c2) {
+    g.save(); g.translate(x, y); g.rotate(rot);
+    const gr = g.createRadialGradient(-r * 0.3, -r * 0.3, 2, 0, 0, r * 1.1);
+    gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+    g.fillStyle = gr; g.beginPath();
+    const rin = r * 0.86, step = TAU / teeth;
+    for (let i = 0; i < teeth; i++) {
+      const a = i * step;
+      g.lineTo(Math.cos(a) * rin, Math.sin(a) * rin);
+      g.lineTo(Math.cos(a + step * 0.18) * r, Math.sin(a + step * 0.18) * r);
+      g.lineTo(Math.cos(a + step * 0.5) * r, Math.sin(a + step * 0.5) * r);
+      g.lineTo(Math.cos(a + step * 0.68) * rin, Math.sin(a + step * 0.68) * rin);
     }
+    g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2; g.stroke();
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.beginPath(); g.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.15, 0, TAU); g.fill(); }
+    g.beginPath(); g.arc(0, 0, r * 0.14, 0, TAU); g.fill();
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r * 0.72, 0, TAU); g.stroke();
+    g.restore();
+  },
+  _floor(y, col) {
+    g.strokeStyle = col; g.lineWidth = 1;
+    for (let i = -20; i <= 20; i++) { g.beginPath(); g.moveTo(W / 2 + i * 30, y); g.lineTo(W / 2 + i * 160, H); g.stroke(); }
+    for (let k = 0; k < 8; k++) { const yy = y + Math.pow(k / 8, 2) * (H - y); g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); }
+  },
+
+  'brat-robotic'() {
+    bg('#3a2208', '#150c04', '#050302'); ART._floor(620, 'rgba(255,170,60,0.12)');
+    // lumina de atelier
     g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < Math.min(pts.length, i + 25); j++) {
-      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
-      if (d < 45) { g.strokeStyle = `rgba(255,80,220,${0.25 - d / 200})`; g.lineWidth = 0.7; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[j]); g.stroke(); }
+    const sp = g.createRadialGradient(600, 0, 0, 600, 0, 700); sp.addColorStop(0, 'rgba(255,190,90,0.25)'); sp.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = sp; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+    // bază
+    g.fillStyle = '#20242e'; g.beginPath(); g.moveTo(270, 640); g.lineTo(490, 640); g.lineTo(460, 580); g.lineTo(300, 580); g.fill();
+    for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#111' : '#ffb020'; g.beginPath(); g.moveTo(300 + i * 28, 610); g.lineTo(318 + i * 28, 610); g.lineTo(304 + i * 28, 630); g.lineTo(286 + i * 28, 630); g.fill(); }
+    g.fillStyle = '#e8862a'; g.beginPath(); g.roundRect(320, 520, 120, 70, 14); g.fill();
+    // segmente
+    const sh = [380, 520], el = [560, 280], wr = [820, 360];
+    ART._limb(...sh, ...el, 74, '#a8500f', '#ff9a3c');
+    ART._limb(...el, ...wr, 54, '#a8500f', '#ffb060');
+    ART._joint(...sh, 46); ART._joint(...el, 38); ART._joint(...wr, 28);
+    // cabluri
+    g.strokeStyle = '#1a1a1a'; g.lineWidth = 6; g.beginPath(); g.moveTo(400, 560); g.quadraticCurveTo(520, 420, 575, 320); g.stroke();
+    // gripper
+    g.fillStyle = '#3a4256'; g.beginPath(); g.roundRect(812, 380, 36, 50, 8); g.fill();
+    g.fillStyle = '#c9d3e6'; g.fillRect(800, 425, 14, 70); g.fillRect(846, 425, 14, 70);
+    // cutie prinsă
+    g.shadowColor = '#00e5ff'; g.shadowBlur = 35; g.fillStyle = '#0fb8d0'; g.fillRect(808, 470, 44, 44); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 2; g.strokeRect(808, 470, 44, 44);
+    // scântei
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 40; i++) { const a = R(0, TAU), d = R(10, 90); g.strokeStyle = `rgba(255,${Math.floor(R(150, 230))},80,${R(0.3, 0.9)})`; g.lineWidth = 2; g.beginPath(); g.moveTo(830, 520); g.lineTo(830 + Math.cos(a) * d, 520 + Math.abs(Math.sin(a)) * d); g.stroke(); }
+    g.globalCompositeOperation = 'source-over';
+    vignette(); label('// braț robotic industrial');
+  },
+
+  'rover-marte'() {
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#f0a25a'); sky.addColorStop(0.55, '#c25a2a'); sky.addColorStop(1, '#5a1f0c');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    glowDot(950, 150, 20, '255,240,210', 0.9);
+    [[0.62, '#a24a22'], [0.7, '#8a3a1a'], [0.78, '#6e2c12']].forEach(([yy, c], k) => {
+      g.fillStyle = c; g.beginPath(); g.moveTo(0, H);
+      for (let x = 0; x <= W; x += 40) g.lineTo(x, H * yy - Math.abs(Math.sin(x * 0.004 + k * 2)) * (80 - k * 20) - R(0, 12));
+      g.lineTo(W, H); g.fill();
+    });
+    for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,20,8,${R(0.4, 0.8)})`; g.beginPath(); g.ellipse(R(0, W), R(640, 780), R(6, 30), R(3, 12), 0, 0, TAU); g.fill(); }
+    const cx = 600, by = 470;
+    // urme roți
+    g.strokeStyle = 'rgba(50,15,5,0.5)'; g.lineWidth = 14; g.setLineDash([10, 8]);
+    [-1, 1].forEach(s => { g.beginPath(); g.moveTo(cx - 200, 590 + s * 6); g.lineTo(0, 700 + s * 30); g.stroke(); }); g.setLineDash([]);
+    // suspensie + roți
+    g.strokeStyle = '#d9d9d9'; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(cx - 150, 575); g.lineTo(cx - 60, by + 40); g.lineTo(cx + 40, 575); g.moveTo(cx + 40, 575); g.lineTo(cx + 120, by + 40); g.lineTo(cx + 170, 575); g.stroke();
+    [cx - 170, cx + 10, cx + 170].forEach(x => {
+      g.fillStyle = '#1e1e22'; g.beginPath(); g.arc(x, 580, 44, 0, TAU); g.fill();
+      g.strokeStyle = '#6b6b72'; g.lineWidth = 4; for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; g.beginPath(); g.moveTo(x, 580); g.lineTo(x + Math.cos(a) * 36, 580 + Math.sin(a) * 36); g.stroke(); }
+      g.fillStyle = '#9a9aa2'; g.beginPath(); g.arc(x, 580, 12, 0, TAU); g.fill();
+    });
+    // corp
+    const bd = g.createLinearGradient(0, by - 40, 0, by + 40); bd.addColorStop(0, '#f4f4f4'); bd.addColorStop(1, '#9a9aa6');
+    g.fillStyle = bd; g.beginPath(); g.roundRect(cx - 200, by - 30, 400, 70, 10); g.fill();
+    g.fillStyle = '#c9a45a'; g.fillRect(cx - 190, by - 50, 180, 22);
+    g.fillStyle = '#1c2a4a'; g.fillRect(cx + 10, by - 52, 180, 24); // panou
+    g.strokeStyle = 'rgba(120,160,255,0.5)'; g.lineWidth = 1; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(cx + 10 + k * 30, by - 52); g.lineTo(cx + 10 + k * 30, by - 28); g.stroke(); }
+    // catarg + cap cameră
+    g.fillStyle = '#dcdcdc'; g.fillRect(cx + 120, by - 210, 14, 170);
+    g.fillStyle = '#efefef'; g.beginPath(); g.roundRect(cx + 90, by - 250, 90, 46, 8); g.fill();
+    [[cx + 110, by - 227], [cx + 160, by - 227]].forEach(([x, y]) => { g.fillStyle = '#111'; g.beginPath(); g.arc(x, y, 12, 0, TAU); g.fill(); glowDot(x, y, 3, '0,229,255', 0.9); });
+    // braț
+    g.strokeStyle = '#cfcfcf'; g.lineWidth = 10; g.beginPath(); g.moveTo(cx - 200, by); g.lineTo(cx - 270, by + 40); g.lineTo(cx - 300, by + 100); g.stroke();
+    ART._joint(cx - 270, by + 40, 12);
+    // antenă
+    g.fillStyle = '#e0e0e0'; g.beginPath(); g.ellipse(cx - 120, by - 75, 34, 12, 0, 0, TAU); g.fill();
+    vignette(); label('// rover de explorare pe Marte');
+  },
+
+  'drona'() {
+    bg('#14234a', '#070c1e', '#02030a'); stars(220);
+    // oraș
+    for (let i = 0; i < 40; i++) {
+      const w = R(30, 80), h = R(60, 260), x = i * 32 - 20;
+      g.fillStyle = `rgb(${Math.floor(R(8, 18))},${Math.floor(R(12, 24))},${Math.floor(R(30, 45))})`; g.fillRect(x, H - h, w, h);
+      for (let wy = H - h + 10; wy < H - 10; wy += 16) for (let wx = x + 6; wx < x + w - 8; wx += 12) if (rnd() > 0.65) { g.fillStyle = `rgba(255,${Math.floor(R(180, 230))},120,${R(0.4, 0.9)})`; g.fillRect(wx, wy, 5, 7); }
     }
-    pts.forEach(([x, y]) => { g.fillStyle = `rgba(${rnd() > 0.5 ? '255,120,240' : '120,220,255'},0.8)`; g.fillRect(x, y, 2, 2); });
-    for (let i = 0; i < 25; i++) { const p = pts[Math.floor(R(0, pts.length))]; glowDot(p[0], p[1], 4, '255,140,255', 0.8); }
-    // trunchi cerebral
-    g.strokeStyle = 'rgba(120,220,255,0.5)'; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(W / 2 + 40, H / 2 + 160); g.quadraticCurveTo(W / 2 + 60, H / 2 + 230, W / 2 + 30, H / 2 + 300); g.stroke();
-    g.globalCompositeOperation = 'source-over'; vignette(); label('// creier digital');
+    const cx = 600, cy = 320;
+    // con de lumină
+    const lc = g.createLinearGradient(0, cy, 0, H); lc.addColorStop(0, 'rgba(0,229,255,0.28)'); lc.addColorStop(1, 'rgba(0,229,255,0)');
+    g.fillStyle = lc; g.beginPath(); g.moveTo(cx - 10, cy + 50); g.lineTo(cx + 10, cy + 50); g.lineTo(cx + 180, H); g.lineTo(cx - 180, H); g.fill();
+    const rot = [[-250, -60], [250, -60], [-200, 60], [200, 60]];
+    g.strokeStyle = '#2b3245'; g.lineWidth = 16; g.lineCap = 'round';
+    rot.forEach(([dx, dy]) => { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + dx, cy + dy); g.stroke(); });
+    rot.forEach(([dx, dy], i) => {
+      const x = cx + dx, y = cy + dy - 18;
+      g.fillStyle = '#3a4256'; g.fillRect(x - 10, y, 20, 22);
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = 'rgba(180,220,255,0.12)'; g.beginPath(); g.ellipse(x, y, 120, 24, 0, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(200,230,255,0.4)'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 120, 24, 0, 0, TAU); g.stroke();
+      g.globalCompositeOperation = 'source-over';
+      glowDot(x, y + 26, 5, i < 2 ? '255,60,60' : '60,255,120', 0.9);
+    });
+    const bd = g.createLinearGradient(0, cy - 40, 0, cy + 40); bd.addColorStop(0, '#f2f5fa'); bd.addColorStop(1, '#8b95aa');
+    g.fillStyle = bd; g.beginPath(); g.roundRect(cx - 90, cy - 34, 180, 68, 30); g.fill();
+    g.fillStyle = '#0b1020'; g.beginPath(); g.roundRect(cx - 50, cy - 16, 100, 22, 10); g.fill();
+    g.fillStyle = '#20263a'; g.beginPath(); g.arc(cx, cy + 50, 20, 0, TAU); g.fill(); glowDot(cx, cy + 52, 6, '0,229,255');
+    vignette(); label('// dronă autonomă');
+  },
+
+  'robot-umanoid'() {
+    bg('#0e3440', '#06161c', '#010506'); grid('rgba(0,229,255,0.06)', 40);
+    const cx = 600;
+    g.globalCompositeOperation = 'lighter';
+    const hal = g.createRadialGradient(cx, 380, 0, cx, 380, 380); hal.addColorStop(0, 'rgba(0,229,255,0.18)'); hal.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = hal; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+    const metal = (x, y, w, h, r) => { const gr = g.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, '#5d6a80'); gr.addColorStop(0.45, '#eef3fb'); gr.addColorStop(1, '#4a5468'); g.fillStyle = gr; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+    // picioare
+    [[-50, -1], [50, 1]].forEach(([dx]) => { ART._limb(cx + dx, 470, cx + dx * 1.1, 590, 44, '#4a5468', '#dfe6f2'); ART._limb(cx + dx * 1.1, 590, cx + dx * 1.15, 700, 38, '#4a5468', '#dfe6f2'); ART._joint(cx + dx * 1.1, 590, 18); metal(cx + dx * 1.15 - 34, 700, 68, 26, 10); });
+    // bazin
+    metal(cx - 80, 430, 160, 60, 20);
+    // trunchi
+    const tg = g.createLinearGradient(cx - 120, 0, cx + 120, 0); tg.addColorStop(0, '#4a5468'); tg.addColorStop(0.5, '#f2f6fc'); tg.addColorStop(1, '#4a5468');
+    g.fillStyle = tg; g.beginPath(); g.moveTo(cx - 130, 230); g.lineTo(cx + 130, 230); g.lineTo(cx + 90, 430); g.lineTo(cx - 90, 430); g.closePath(); g.fill();
+    g.fillStyle = '#0b1622'; g.beginPath(); g.roundRect(cx - 50, 280, 100, 70, 14); g.fill();
+    g.globalCompositeOperation = 'lighter'; glowDot(cx, 315, 14, '0,229,255'); g.globalCompositeOperation = 'source-over';
+    // brațe
+    [[-1], [1]].forEach(([s]) => { ART._limb(cx + s * 150, 250, cx + s * 190, 370, 40, '#4a5468', '#dfe6f2'); ART._limb(cx + s * 190, 370, cx + s * 205, 480, 34, '#4a5468', '#dfe6f2'); ART._joint(cx + s * 150, 250, 26); ART._joint(cx + s * 190, 370, 16); metal(cx + s * 205 - 20, 480, 40, 46, 14); });
+    // cap
+    metal(cx - 16, 190, 32, 40, 6);
+    metal(cx - 70, 90, 140, 110, 40);
+    g.fillStyle = '#060c16'; g.beginPath(); g.roundRect(cx - 54, 120, 108, 40, 18); g.fill();
+    g.globalCompositeOperation = 'lighter';
+    const vz = g.createLinearGradient(cx - 54, 0, cx + 54, 0); vz.addColorStop(0, 'rgba(0,229,255,0)'); vz.addColorStop(0.5, 'rgba(0,229,255,0.9)'); vz.addColorStop(1, 'rgba(0,229,255,0)');
+    g.fillStyle = vz; g.fillRect(cx - 50, 136, 100, 8);
+    g.globalCompositeOperation = 'source-over';
+    // cote
+    g.strokeStyle = 'rgba(0,229,255,0.5)'; g.lineWidth = 1.5; g.setLineDash([6, 6]);
+    g.beginPath(); g.moveTo(860, 90); g.lineTo(860, 726); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(0,229,255,0.8)'; g.font = '18px "DejaVu Sans Mono", monospace'; g.fillText('1,65 m', 875, 410);
+    vignette(); label('// robot umanoid');
+  },
+
+  'fabrica-roboti'() {
+    bg('#123040', '#081620', '#020609');
+    // lumini de tavan
+    for (let i = 0; i < 6; i++) { const x = 100 + i * 200; g.globalCompositeOperation = 'lighter'; const l = g.createLinearGradient(0, 0, 0, 500); l.addColorStop(0, 'rgba(180,230,255,0.22)'); l.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = l; g.beginPath(); g.moveTo(x - 20, 0); g.lineTo(x + 20, 0); g.lineTo(x + 120, 500); g.lineTo(x - 120, 500); g.fill(); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#dff4ff'; g.fillRect(x - 30, 0, 60, 8); }
+    // bandă rulantă
+    g.fillStyle = '#1b1f28'; g.beginPath(); g.moveTo(0, 560); g.lineTo(W, 520); g.lineTo(W, 600); g.lineTo(0, 650); g.fill();
+    g.fillStyle = '#2c3340'; g.beginPath(); g.moveTo(0, 540); g.lineTo(W, 500); g.lineTo(W, 520); g.lineTo(0, 560); g.fill();
+    for (let i = 0; i < 30; i++) { g.strokeStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(i * 42, 560 - i * 42 * 0.033); g.lineTo(i * 42 + 10, 645 - i * 42 * 0.042); g.stroke(); }
+    // cutii pe bandă
+    [80, 330, 600, 870, 1110].forEach((x, i) => { const y = 545 - x * 0.033; const c = ['#e8862a', '#0fb8d0', '#e8862a', '#19c08a', '#0fb8d0'][i]; g.fillStyle = c; g.fillRect(x, y - 60, 70, 60); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 50, y - 60, 20, 60); g.fillStyle = 'rgba(255,255,255,0.3)'; g.fillRect(x, y - 60, 70, 8); });
+    // brațe deasupra benzii
+    [[250, 1], [620, -1], [980, 1]].forEach(([x, s]) => {
+      g.fillStyle = '#20242e'; g.fillRect(x - 40, 380, 80, 30);
+      const sh = [x, 370], el = [x + s * 90, 250], wr = [x + s * 170, 390];
+      ART._limb(...sh, ...el, 40, '#a8500f', '#ff9a3c'); ART._limb(...el, ...wr, 30, '#a8500f', '#ffb060');
+      ART._joint(...sh, 24); ART._joint(...el, 18); ART._joint(...wr, 13);
+      g.fillStyle = '#c9d3e6'; g.fillRect(wr[0] - 12, wr[1] + 8, 6, 30); g.fillRect(wr[0] + 6, wr[1] + 8, 6, 30);
+      g.globalCompositeOperation = 'lighter'; glowDot(wr[0], wr[1] + 44, 6, '255,200,80', 0.9); g.globalCompositeOperation = 'source-over';
+    });
+    vignette(); label('// linie de asamblare automatizată');
+  },
+
+  'roti-dintate'() {
+    bg('#2a2f3a', '#11141b', '#040507');
+    ART._gear(470, 400, 210, 24, 0.05, '#f2f5fa', '#55607a');
+    ART._gear(470 + 210 + 108, 300, 120, 14, 0.12, '#ffd98a', '#8a6012');
+    ART._gear(470 + 180, 400 + 260, 90, 11, 0.3, '#9fe8ff', '#1a5a70');
+    ART._gear(950, 560, 80, 10, 0.6, '#f2f5fa', '#55607a');
+    ART._gear(250, 140, 90, 12, 0.2, '#ffd98a', '#8a6012');
+    g.globalCompositeOperation = 'lighter';
+    const sp = g.createRadialGradient(400, 250, 0, 400, 250, 600); sp.addColorStop(0, 'rgba(255,255,255,0.12)'); sp.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sp; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'source-over';
+    vignette(); label('// mecanisme și angrenaje');
+  },
+
+  'robot-caine'() {
+    bg('#1b2b33', '#0a1216', '#020405'); ART._floor(600, 'rgba(0,229,255,0.08)');
+    const cx = 600, cy = 380;
+    g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(cx, 690, 300, 26, 0, 0, TAU); g.fill();
+    // picioare (fundal)
+    const leg = (hx, kx, ky, fx, shade) => { const c1 = shade ? '#2a3140' : '#3a4256', c2 = shade ? '#6b778f' : '#c9d3e6'; ART._limb(hx, cy + 40, kx, ky, 34, c1, c2); ART._limb(kx, ky, fx, 680, 26, c1, c2); ART._joint(kx, ky, 15, shade ? '#7a869e' : '#c9d3e6'); g.fillStyle = '#111'; g.beginPath(); g.ellipse(fx, 684, 20, 8, 0, 0, TAU); g.fill(); };
+    leg(cx - 150, cx - 120, 540, cx - 170, true); leg(cx + 150, cx + 190, 540, cx + 140, true);
+    // corp
+    const bd = g.createLinearGradient(0, cy - 60, 0, cy + 60); bd.addColorStop(0, '#ffd84a'); bd.addColorStop(1, '#b8860b');
+    g.fillStyle = bd; g.beginPath(); g.roundRect(cx - 200, cy - 50, 400, 110, 40); g.fill();
+    g.fillStyle = '#20242e'; g.beginPath(); g.roundRect(cx - 120, cy - 70, 240, 30, 12); g.fill();
+    g.fillStyle = '#20242e'; g.beginPath(); g.roundRect(cx - 170, cy + 10, 340, 26, 10); g.fill();
+    // cap
+    g.fillStyle = '#20242e'; g.beginPath(); g.roundRect(cx + 180, cy - 40, 90, 70, 18); g.fill();
+    g.globalCompositeOperation = 'lighter'; [cx + 230, cx + 255].forEach(x => glowDot(x, cy - 8, 7, '0,229,255')); g.globalCompositeOperation = 'source-over';
+    // picioare (față)
+    leg(cx - 130, cx - 90, 545, cx - 140, false); leg(cx + 130, cx + 175, 545, cx + 120, false);
+    ART._joint(cx - 130, cy + 40, 22); ART._joint(cx + 130, cy + 40, 22);
+    vignette(); label('// robot patruped (câine robot)');
+  },
+
+  'robot-aspirator'() {
+    // parchet
+    for (let y = 0; y < H; y += 60) for (let x = -((y / 60) % 2) * 120; x < W; x += 240) { g.fillStyle = `rgb(${Math.floor(R(110, 140))},${Math.floor(R(72, 90))},${Math.floor(R(40, 52))})`; g.fillRect(x, y, 238, 58); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.strokeRect(x, y, 238, 58); }
+    g.fillStyle = 'rgba(10,8,6,0.45)'; g.fillRect(0, 0, W, H);
+    // zona curățată
+    g.strokeStyle = 'rgba(0,229,255,0.65)'; g.lineWidth = 3; g.setLineDash([12, 10]);
+    g.beginPath(); g.moveTo(120, 120); for (let i = 0; i < 5; i++) { g.lineTo(1080, 120 + i * 120); g.lineTo(1080, 180 + i * 120); g.lineTo(120, 180 + i * 120); g.lineTo(120, 240 + i * 120); } g.stroke(); g.setLineDash([]);
+    const cx = 660, cy = 420;
+    g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.arc(cx + 12, cy + 16, 160, 0, TAU); g.fill();
+    const d = g.createRadialGradient(cx - 50, cy - 60, 10, cx, cy, 160); d.addColorStop(0, '#4a5268'); d.addColorStop(1, '#11141c');
+    g.fillStyle = d; g.beginPath(); g.arc(cx, cy, 155, 0, TAU); g.fill();
+    g.strokeStyle = '#8b95aa'; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, 150, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    g.fillStyle = '#20242e'; g.beginPath(); g.arc(cx, cy - 40, 42, 0, TAU); g.fill();
+    g.strokeStyle = '#6b778f'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy - 40, 42, 0, TAU); g.stroke();
+    g.globalCompositeOperation = 'lighter'; glowDot(cx, cy + 60, 8, '25,240,160'); g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(0,229,255,0.25)'; g.lineWidth = 2; for (let r = 220; r < 420; r += 50) { g.beginPath(); g.arc(cx, cy - 40, r, -0.5, 0.5); g.stroke(); }
+    vignette(); label('// robot aspirator autonom');
+  },
+
+  'schita-robot'() {
+    g.fillStyle = '#0b3a6b'; g.fillRect(0, 0, W, H);
+    grid('rgba(255,255,255,0.08)', 20); grid('rgba(255,255,255,0.12)', 100);
+    g.strokeStyle = 'rgba(240,248,255,0.9)'; g.lineWidth = 2.5; g.lineCap = 'round';
+    const cx = 520;
+    g.strokeRect(cx - 120, 140, 240, 180); g.strokeRect(cx - 90, 180, 180, 70);
+    g.beginPath(); g.arc(cx - 45, 215, 22, 0, TAU); g.arc(cx + 45 + 22, 215, 0, 0, 0); g.stroke(); g.beginPath(); g.arc(cx + 45, 215, 22, 0, TAU); g.stroke();
+    g.strokeRect(cx - 20, 320, 40, 30); g.strokeRect(cx - 150, 350, 300, 220);
+    g.beginPath(); g.arc(cx, 460, 50, 0, TAU); g.stroke();
+    g.beginPath(); g.moveTo(cx - 150, 380); g.lineTo(cx - 230, 500); g.lineTo(cx - 230, 600); g.moveTo(cx + 150, 380); g.lineTo(cx + 230, 500); g.lineTo(cx + 230, 600); g.stroke();
+    [[cx - 230, 500], [cx + 230, 500]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 12, 0, TAU); g.stroke(); });
+    g.strokeRect(cx - 120, 570, 80, 110); g.strokeRect(cx + 40, 570, 80, 110);
+    // cote
+    g.lineWidth = 1.2; g.font = '16px "DejaVu Sans Mono", monospace'; g.fillStyle = 'rgba(240,248,255,0.9)';
+    const dim = (x1, y1, x2, y2, t, tx, ty) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); [[x1, y1], [x2, y2]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, TAU); g.fill(); }); g.fillText(t, tx, ty); };
+    dim(cx - 120, 110, cx + 120, 110, '240 mm', cx - 30, 100);
+    dim(cx + 280, 140, cx + 280, 680, '540 mm', cx + 295, 420);
+    dim(cx - 150, 720, cx + 150, 720, '300 mm', cx - 30, 745);
+    g.fillText('Ø100', cx + 60, 465); g.fillText('servomotor', cx - 330, 495);
+    // indicator
+    g.strokeRect(860, 620, 300, 140); g.beginPath(); g.moveTo(860, 665); g.lineTo(1160, 665); g.moveTo(860, 710); g.lineTo(1160, 710); g.stroke();
+    g.font = '700 20px "DejaVu Sans Mono", monospace'; g.fillText('ROBOT R-01', 880, 650);
+    g.font = '15px "DejaVu Sans Mono", monospace'; g.fillText('SCARA 1:5 · VEDERE FAȚĂ', 880, 695); g.fillText('PLANȘA 1/1', 880, 740);
+    label('// schiță tehnică (blueprint)');
+  },
+
+  'mana-robotica'() {
+    bg('#2a1446', '#0e0720', '#03020a');
+    const cx = 600, py = 560;
+    // încheietura
+    const metal = (x, y, w, h, r) => { const gr = g.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, '#4a5468'); gr.addColorStop(0.5, '#eef3fb'); gr.addColorStop(1, '#4a5468'); g.fillStyle = gr; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+    metal(cx - 90, py + 60, 180, H - py - 60, 20);
+    g.fillStyle = '#20242e'; g.fillRect(cx - 95, py + 90, 190, 16);
+    metal(cx - 140, py - 150, 280, 220, 50);
+    g.fillStyle = '#0b1020'; g.beginPath(); g.roundRect(cx - 60, py - 90, 120, 90, 24); g.fill();
+    g.globalCompositeOperation = 'lighter'; glowDot(cx, py - 45, 12, '178,75,255'); g.globalCompositeOperation = 'source-over';
+    // degete
+    const finger = (bx, by, ang, lens) => { let x = bx, y = by, a = ang; lens.forEach((L, i) => { const nx = x + Math.cos(a) * L, ny = y + Math.sin(a) * L; ART._limb(x, y, nx, ny, 34 - i * 4, '#4a5468', '#dfe6f2'); ART._joint(x, y, 14 - i * 2); x = nx; y = ny; a += 0.18; }); g.fillStyle = '#b24bff'; g.beginPath(); g.arc(x, y, 7, 0, TAU); g.fill(); };
+    finger(cx - 105, py - 150, -1.95, [80, 60, 45]);
+    finger(cx - 35, py - 160, -1.72, [95, 70, 50]);
+    finger(cx + 35, py - 160, -1.5, [90, 66, 48]);
+    finger(cx + 100, py - 148, -1.3, [72, 54, 40]);
+    finger(cx - 150, py - 40, -2.6, [70, 60, 45]);
+    // tendoane luminoase
+    g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(178,75,255,0.6)'; g.lineWidth = 2;
+    [-60, -20, 20, 60].forEach(dx => { g.beginPath(); g.moveTo(cx + dx, py + 60); g.lineTo(cx + dx * 1.4, py - 150); g.stroke(); });
+    // obiect: o roată dințată mică
+    g.globalCompositeOperation = 'source-over';
+    ART._gear(cx, 150, 55, 10, 0.3, '#ffd98a', '#8a6012');
+    g.globalCompositeOperation = 'lighter'; glowDot(cx, 150, 30, '255,209,102', 0.4); g.globalCompositeOperation = 'source-over';
+    vignette(); label('// mână robotică cu 5 degete');
   },
   'robot-asistent'() {
     bg('#123a52', '#081422', '#02060b'); grid('rgba(0,229,255,0.05)', 50);
@@ -111,49 +374,6 @@ const ART = {
     g.fillStyle = '#5d6f8c'; [-1, 1].forEach(s => { g.beginPath(); g.roundRect(cx + s * 210 - 22, cy - 60, 44, 120, 18); g.fill(); });
     vignette(); label('// asistent virtual');
   },
-  'matrice-date'() {
-    g.fillStyle = '#010804'; g.fillRect(0, 0, W, H);
-    const chars = '01AIΣπλ∫ΔΩ<>{}#$€%'; g.font = '20px "DejaVu Sans Mono", monospace';
-    for (let col = 0; col < W / 18; col++) {
-      const len = Math.floor(R(8, 40)), start = R(-200, H);
-      for (let i = 0; i < len; i++) {
-        const y = start + i * 22, a = i / len;
-        g.fillStyle = i === len - 1 ? 'rgba(220,255,230,1)' : `rgba(0,255,120,${a * 0.85})`;
-        g.fillText(chars[Math.floor(R(0, chars.length))], col * 18, y);
-      }
-    }
-    g.globalCompositeOperation = 'lighter';
-    const gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 380); gr.addColorStop(0, 'rgba(0,255,120,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    g.globalCompositeOperation = 'source-over';
-    g.font = '800 140px "DejaVu Sans", sans-serif'; g.textAlign = 'center';
-    g.shadowColor = '#00ff88'; g.shadowBlur = 40; g.fillStyle = 'rgba(230,255,240,0.95)'; g.fillText('DATA', W / 2, H / 2 + 50); g.shadowBlur = 0; g.textAlign = 'left';
-    vignette(); label('// fluxul datelor');
-  },
-  'bursa-ai'() {
-    bg('#0b2a2a', '#06121a', '#020508'); grid('rgba(0,255,180,0.05)');
-    let p = 600; const cw = 20, candles = [];
-    for (let i = 0; i < 40; i++) { const o = p, c = p + R(-38, 34) - 2.5; const hi = Math.min(o, c) - R(5, 25), lo = Math.max(o, c) + R(5, 25); candles.push({ o, c, hi, lo }); p = c; }
-    candles.forEach((k, i) => {
-      const x = 70 + i * cw, up = k.c < k.o; g.strokeStyle = g.fillStyle = up ? '#19f0a0' : '#ff4d7a';
-      g.lineWidth = 2; g.beginPath(); g.moveTo(x + 7, k.hi); g.lineTo(x + 7, k.lo); g.stroke();
-      g.fillRect(x, Math.min(k.o, k.c), 14, Math.max(3, Math.abs(k.c - k.o)));
-    });
-    // predictie AI
-    const lastX = 70 + 39 * cw + 7; let y = p; const pred = [[lastX, y]];
-    for (let i = 1; i <= 12; i++) { y -= R(4, 16); pred.push([lastX + i * 22, y]); }
-    g.fillStyle = 'rgba(178,75,255,0.18)'; g.beginPath();
-    pred.forEach(([x, yy], i) => g.lineTo(x, yy - i * 6)); pred.slice().reverse().forEach(([x, yy], i) => g.lineTo(x, yy + (pred.length - 1 - i) * 6)); g.fill();
-    g.setLineDash([10, 8]); g.strokeStyle = '#c77dff'; g.lineWidth = 4; g.shadowColor = '#c77dff'; g.shadowBlur = 20;
-    g.beginPath(); pred.forEach(([x, yy]) => g.lineTo(x, yy)); g.stroke(); g.setLineDash([]); g.shadowBlur = 0;
-    glowDot(...pred[pred.length - 1], 8, '199,125,255');
-    // medie mobila
-    g.strokeStyle = 'rgba(0,229,255,0.8)'; g.lineWidth = 3; g.beginPath();
-    candles.forEach((k, i) => { const s = candles.slice(Math.max(0, i - 5), i + 1); g.lineTo(77 + i * cw, s.reduce((a, b) => a + b.c, 0) / s.length); }); g.stroke();
-    g.font = '700 28px "DejaVu Sans", sans-serif'; g.fillStyle = '#fff'; g.fillText('PREDICȚIE AI', W - 300, 80);
-    g.font = '20px "DejaVu Sans Mono", monospace'; g.fillStyle = '#19f0a0'; g.fillText('▲ +12.4%  încredere 87%', W - 300, 115);
-    vignette(); label('// analiză bursieră cu AI');
-  },
   'placa-circuit'() {
     bg('#08261b', '#04140e', '#010604');
     g.lineCap = 'round';
@@ -170,107 +390,8 @@ const ART = {
     g.fillStyle = '#0b0f14'; g.strokeStyle = '#28ffaa'; g.lineWidth = 3;
     for (let i = 0; i < 10; i++) ['t', 'b', 'l', 'r'].forEach(s => { g.fillStyle = '#c9a45a'; const o = -135 + i * 30; if (s === 't') g.fillRect(cx + o, cy - 180, 10, 30); if (s === 'b') g.fillRect(cx + o, cy + 150, 10, 30); if (s === 'l') g.fillRect(cx - 180, cy + o, 30, 10); if (s === 'r') g.fillRect(cx + 150, cy + o, 30, 10); });
     g.fillStyle = '#0b0f14'; g.beginPath(); g.roundRect(cx - 150, cy - 150, 300, 300, 18); g.fill(); g.stroke();
-    g.font = '800 110px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.shadowColor = '#28ffaa'; g.shadowBlur = 35; g.fillStyle = '#c9ffe9'; g.fillText('AI', cx, cy + 38); g.shadowBlur = 0; g.textAlign = 'left';
-    vignette(); label('// procesor neuronal (NPU)');
-  },
-  'galaxie-date'() {
-    g.fillStyle = '#03020a'; g.fillRect(0, 0, W, H); stars(500);
-    g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 9000; i++) {
-      const arm = Math.floor(R(0, 3)), r = Math.pow(rnd(), 0.7) * 380, a = arm * TAU / 3 + r * 0.018 + R(-0.35, 0.35) * (1 - r / 500);
-      const x = W / 2 + Math.cos(a) * r * 1.25, y = H / 2 + Math.sin(a) * r * 0.62;
-      const t = r / 380; g.fillStyle = `rgba(${Math.floor(255 - t * 180)},${Math.floor(140 + t * 60)},255,${0.5 - t * 0.3})`;
-      g.fillRect(x, y, 1.6, 1.6);
-    }
-    glowDot(W / 2, H / 2, 40, '255,200,255', 0.8);
-    g.globalCompositeOperation = 'source-over'; vignette(); label('// universul datelor (big data)');
-  },
-  'ochi-ai'() {
-    bg('#2b0a0a', '#0f0406', '#030102');
-    const cx = W / 2, cy = H / 2;
-    g.strokeStyle = 'rgba(255,90,90,0.12)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(i / 60 * TAU) * 900, cy + Math.sin(i / 60 * TAU) * 900); g.stroke(); }
-    // forma ochiului
-    g.save(); g.beginPath(); g.moveTo(cx - 420, cy); g.quadraticCurveTo(cx, cy - 300, cx + 420, cy); g.quadraticCurveTo(cx, cy + 300, cx - 420, cy); g.closePath();
-    g.fillStyle = '#0a0a12'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#ff5050'; g.shadowColor = '#ff3030'; g.shadowBlur = 30; g.stroke(); g.shadowBlur = 0; g.clip();
-    g.globalCompositeOperation = 'lighter';
-    for (let r = 170; r > 20; r -= 10) { g.strokeStyle = `rgba(255,${80 + r / 2},60,${0.25 + (170 - r) / 400})`; g.lineWidth = 3; g.setLineDash([R(4, 30), R(4, 14)]); g.beginPath(); g.arc(cx, cy, r, R(0, TAU), R(0, TAU) + TAU * 0.9); g.stroke(); }
-    g.setLineDash([]); glowDot(cx, cy, 30, '255,60,60');
-    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, 42, 0, TAU); g.fill();
-    g.restore();
-    // chenare detectie
-    g.strokeStyle = '#ffd166'; g.lineWidth = 3; g.font = '18px "DejaVu Sans Mono", monospace'; g.fillStyle = '#ffd166';
-    [[120, 120, 'persoană 0.97'], [900, 560, 'mașină 0.91'], [880, 110, 'semn 0.88']].forEach(([x, y, t]) => { g.strokeRect(x, y, 190, 120); g.fillText(t, x, y - 10); });
-    vignette(); label('// viziune computerizată');
-  },
-  'glob-financiar'() {
-    bg('#0c1f45', '#050c1d', '#010308'); stars(300);
-    const cx = W / 2, cy = H / 2, Rr = 270;
-    const gl = g.createRadialGradient(cx - 80, cy - 80, 20, cx, cy, Rr); gl.addColorStop(0, '#1b4b8f'); gl.addColorStop(1, '#06132b');
-    g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, Rr, 0, TAU); g.fill();
-    g.strokeStyle = 'rgba(100,180,255,0.25)'; g.lineWidth = 1;
-    for (let i = -80; i <= 80; i += 20) { const y = cy + Math.sin(i * Math.PI / 180) * Rr, rx = Math.cos(i * Math.PI / 180) * Rr; g.beginPath(); g.ellipse(cx, y, rx, rx * 0.12, 0, 0, TAU); g.stroke(); }
-    for (let i = 0; i < 180; i += 20) { g.beginPath(); g.ellipse(cx, cy, Math.abs(Math.cos(i * Math.PI / 180)) * Rr, Rr, 0, 0, TAU); g.stroke(); }
-    const cities = []; for (let i = 0; i < 16; i++) { const a = R(0, TAU), r = Math.sqrt(rnd()) * Rr * 0.92; cities.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
-    g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 22; i++) {
-      const a = cities[Math.floor(R(0, 16))], b = cities[Math.floor(R(0, 16))]; if (a === b) continue;
-      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - Math.hypot(a[0] - b[0], a[1] - b[1]) * 0.45;
-      g.strokeStyle = rnd() > 0.5 ? 'rgba(255,209,102,0.7)' : 'rgba(0,229,255,0.7)'; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(mx, my, ...b); g.stroke();
-    }
-    cities.forEach(([x, y]) => glowDot(x, y, 4, '255,209,102'));
-    g.globalCompositeOperation = 'source-over';
-    g.font = '700 30px "DejaVu Sans", sans-serif'; ['€', '$', '£', '¥', 'RON', '₿'].forEach((s, i) => { g.fillStyle = 'rgba(255,209,102,0.85)'; const a = i / 6 * TAU; g.fillText(s, cx + Math.cos(a) * 360 - 15, cy + Math.sin(a) * 330 + 10); });
-    vignette(); label('// rețeaua financiară globală');
-  },
-  'monede-crestere'() {
-    bg('#3a2a06', '#140e03', '#050301');
-    const base = H - 140;
-    for (let s = 0; s < 7; s++) {
-      const x = 170 + s * 140, nr = 3 + s * 3;
-      for (let i = 0; i < nr; i++) {
-        const y = base - i * 18; const gr = g.createLinearGradient(x - 50, 0, x + 50, 0);
-        gr.addColorStop(0, '#7a5410'); gr.addColorStop(0.5, '#ffd98a'); gr.addColorStop(1, '#8a6012');
-        g.fillStyle = gr; g.beginPath(); g.ellipse(x, y + 8, 52, 16, 0, 0, Math.PI); g.lineTo(x - 52, y); g.ellipse(x, y, 52, 16, 0, Math.PI, 0); g.fill();
-        g.fillStyle = '#e8b84a'; g.beginPath(); g.ellipse(x, y, 52, 16, 0, 0, TAU); g.fill();
-        g.strokeStyle = 'rgba(120,80,10,0.6)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 40, 11, 0, 0, TAU); g.stroke();
-      }
-    }
-    g.strokeStyle = '#19f0a0'; g.lineWidth = 7; g.shadowColor = '#19f0a0'; g.shadowBlur = 25; g.lineCap = 'round';
-    g.beginPath(); for (let s = 0; s < 7; s++) g.lineTo(170 + s * 140, base - (3 + s * 3) * 18 - 60 + Math.sin(s * 2) * 15); g.stroke();
-    const ex = 170 + 6 * 140, ey = base - 21 * 18 - 60 + Math.sin(12) * 15;
-    g.fillStyle = '#19f0a0'; g.beginPath(); g.moveTo(ex + 30, ey - 25); g.lineTo(ex - 10, ey - 30); g.lineTo(ex + 15, ey + 10); g.fill(); g.shadowBlur = 0;
-    vignette(); label('// investiții și dobândă compusă');
-  },
-  'unde-date'() {
-    bg('#0d1033', '#060718', '#010104');
-    g.globalCompositeOperation = 'lighter';
-    for (let l = 0; l < 60; l++) {
-      const t = l / 60; g.strokeStyle = `hsla(${190 + t * 110},100%,60%,${0.12 + t * 0.2})`; g.lineWidth = 1.5;
-      g.beginPath();
-      for (let x = 0; x <= W; x += 6) {
-        const y = H / 2 + Math.sin(x * 0.006 + l * 0.12) * (120 + l * 2) * Math.sin(x * 0.0026 + 0.5) + Math.cos(x * 0.013 + l * 0.3) * 30 + (l - 30) * 3;
-        g.lineTo(x, y);
-      }
-      g.stroke();
-    }
-    g.globalCompositeOperation = 'source-over'; vignette(); label('// semnale și învățare automată');
-  },
-  'chatbot'() {
-    bg('#1d0f3d', '#0b0620', '#03020a'); grid('rgba(178,75,255,0.05)');
-    const bubble = (x, y, w, h, col, txt, right) => {
-      g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, 26); g.fill();
-      g.beginPath(); if (right) { g.moveTo(x + w - 30, y + h); g.lineTo(x + w, y + h + 22); g.lineTo(x + w - 60, y + h); } else { g.moveTo(x + 30, y + h); g.lineTo(x, y + h + 22); g.lineTo(x + 60, y + h); } g.fill();
-      g.fillStyle = right ? '#0b0620' : '#fff'; g.font = '26px "DejaVu Sans", sans-serif';
-      txt.split('\n').forEach((ln, i) => g.fillText(ln, x + 30, y + 50 + i * 36));
-    };
-    bubble(560, 90, 520, 110, '#e7dcff', 'Ce este inteligența\nartificială?', true);
-    g.shadowColor = '#b24bff'; g.shadowBlur = 30;
-    bubble(110, 260, 640, 190, 'rgba(110,40,200,0.85)', 'Este capacitatea unui sistem\ninformatic de a învăța din date,\nde a raționa și de a lua decizii.', false);
-    g.shadowBlur = 0;
-    bubble(700, 520, 380, 90, '#e7dcff', 'Super! Mulțumesc 🙂', true);
-    [0, 1, 2].forEach(i => glowDot(170 + i * 40, 560, 7, '178,75,255'));
-    vignette(); label('// procesarea limbajului natural (NLP)');
+    g.font = '800 92px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.shadowColor = '#28ffaa'; g.shadowBlur = 35; g.fillStyle = '#c9ffe9'; g.fillText('CPU', cx, cy + 32); g.shadowBlur = 0; g.textAlign = 'left';
+    vignette(); label('// placa de control a robotului');
   },
 };
 
@@ -279,7 +400,7 @@ window.drawArt = function (name, s) {
   g.clearRect(0, 0, W, H); ART[name]();
   return cv.toDataURL('image/jpeg', 0.86);
 };
-window.artNames = Object.keys(ART);
+window.artNames = Object.keys(ART).filter(k => !k.startsWith('_'));
 </script>
 </body>
 </html>

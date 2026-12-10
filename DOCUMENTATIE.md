@@ -1,7 +1,7 @@
-# NEXUS·AI — Documentația proiectului
+# NEXUS Robotics — Documentația proiectului
 
 **Proiect pentru examenul de atestat profesional la informatică**
-**Tema:** Inteligența artificială și finanțele viitorului
+**Tema:** Roboții și robotica
 **Tip lucrare:** site web (produs informatic) cu mai multe pagini
 
 > Completează: Nume elev · Clasa · Liceul · Profesor coordonator · Anul școlar
@@ -10,109 +10,94 @@
 
 ## 1. Argument (motivația alegerii temei)
 
-Inteligența artificială (AI) este una dintre cele mai importante tehnologii ale momentului. Ea schimbă felul în care învățăm, comunicăm și, mai ales, felul în care circulă banii: băncile folosesc AI pentru detectarea fraudelor, bursele pentru tranzacționare automată, iar aplicațiile de plăți pentru bugetare inteligentă.
+Roboții sunt deja peste tot: asamblează mașini în fabrici, aspiră prin casă, livrează colete, operează pacienți și explorează planeta Marte. Robotica îmbină mecanica, electronica și informatica — fără program, un robot este doar o bucată de metal.
 
-Am ales această temă pentru că îmbină două domenii de viitor — informatica și economia — și permite folosirea unor tehnologii web moderne: grafică 3D în timp real, animații, sunet generat din cod și elemente interactive.
+Am ales această temă pentru că arată cât de importantă este programarea în lumea reală și pentru că se potrivește foarte bine cu tehnologiile web moderne: grafică 3D în timp real, animații, simulări interactive și efecte sonore generate din cod.
 
 ## 2. Cum se deschide site-ul
 
-1. Se deschide folderul `atestat-ai`.
+1. Se deschide folderul proiectului.
 2. Dublu-click pe **`index.html`** (se deschide în Chrome, Edge sau Firefox).
 3. Nu este nevoie de server sau de instalări. Toate fișierele (inclusiv biblioteca Three.js) sunt locale, deci site-ul merge și **fără internet**. Doar fonturile Google și harta din pagina Contact au nevoie de conexiune; fără ea se folosesc fonturile sistemului.
-
-> Muzica pornește din playerul din dreapta-jos. Browserele nu permit pornirea automată a sunetului înainte de primul click — de aceea muzica pornește doar la cerere.
+4. Varianta online: https://andreipopescu-co.github.io/atestat-nexus/
 
 ## 3. Structura fișierelor
 
 ```
-atestat-ai/
-├── index.html            → Acasă (scenă 3D, statistici, prezentare)
-├── informatii.html       → Informații despre AI (tab-uri, cronologie, demo rețea neuronală)
-├── finante.html          → AI & Finanțe (grafic live, calculator, carusel)
-├── galerie.html          → Galerie de imagini (filtre + lightbox)
-├── laborator-3d.html     → 6 obiecte 3D interactive
-├── quiz.html             → Quiz cu cronometru și scor
-├── contact.html          → Formular cu validare, FAQ, hartă
-├── css/
-│   └── style.css         → tot designul site-ului (variabile CSS, grid, flexbox, animații)
+atestat-nexus/
+├── index.html            Acasă
+├── informatii.html       Informații despre roboți
+├── aplicatii.html        Aplicații + configurator de robot
+├── galerie.html          Galerie de imagini
+├── laborator-3d.html     Laborator 3D
+├── contact.html          Contact
+├── 404.html              Pagina „nu există” (GitHub Pages)
+├── css/style.css         Stilurile întregului site
 ├── js/
-│   ├── main.js           → cod comun: meniu, loader, cursor, particule, muzică, sunete, chat-bot
-│   ├── hero3d.js         → scena 3D din pagina Acasă
-│   ├── lab3d.js          → obiectele 3D din Laborator
-│   ├── informatii.js     → tab-uri + rețeaua neuronală desenată pe Canvas
-│   ├── finante.js        → grafic simulat, regresie liniară, calculator dobândă compusă
-│   ├── galerie.js        → filtrare și lightbox
-│   ├── quiz.js           → logica jocului quiz
-│   ├── contact.js        → validarea formularului, acordeon FAQ
-│   └── lib/              → Three.js r147 + OrbitControls (licență MIT)
-├── assets/
-│   ├── img/              → 12 imagini JPG generate prin cod + favicon.svg
-│   └── audio/            → 2 piese muzicale originale (MP3)
-└── tools/                → uneltele cu care au fost create imaginile și muzica
+│   ├── main.js           Cod comun: meniu, animații, cursor, particule, sunete
+│   ├── robot-parts.js    Piese 3D refolosite: robotul și roțile dințate
+│   ├── hero3d.js         Scena 3D din pagina Acasă
+│   ├── informatii.js     Tab-uri, carduri, simularea brațului robotic
+│   ├── aplicatii.js      Configuratorul de robot și caruselul
+│   ├── galerie.js        Filtre și lightbox
+│   ├── lab3d.js          Laboratorul 3D
+│   ├── contact.js        Validarea formularului și FAQ
+│   └── lib/              Three.js r147 + OrbitControls (licență MIT)
+├── assets/img/           12 imagini JPG + favicon SVG
+└── tools/genereaza-imagini.html   Programul care a desenat imaginile
 ```
 
 ## 4. Tehnologii folosite
 
-| Tehnologie | Unde se folosește |
+| Tehnologie | Unde este folosită |
 |---|---|
-| **HTML5** | structura paginilor, elemente semantice (`header`, `nav`, `main`, `section`, `footer`, `figure`), `canvas`, formulare |
-| **CSS3** | variabile CSS, Flexbox, Grid, gradienturi, `backdrop-filter`, transformări 3D (cub, carduri care se întorc), `@keyframes`, media queries (design responsive) |
-| **JavaScript (ES6)** | interactivitate, manipularea DOM, evenimente, `IntersectionObserver`, `localStorage`, `requestAnimationFrame` |
-| **Three.js (WebGL)** | obiectele 3D: geometrii, materiale, lumini, umbre, particule, raycasting (click pe obiect) |
-| **Canvas 2D** | fundalul cu particule, rețeaua neuronală, graficul bursier, confetti, imaginile din galerie |
-| **Web Audio API** | efectele sonore (generate în timp real) și compunerea celor două piese muzicale |
+| **HTML5** | structura semantică a paginilor (`header`, `nav`, `main`, `section`, `footer`), formulare |
+| **CSS3** | variabile, Flexbox, Grid, transformări 3D (carduri care se întorc, cub), animații `@keyframes`, design responsive |
+| **JavaScript** | toată interactivitatea, fără biblioteci externe (în afară de Three.js) |
+| **Three.js (WebGL)** | robotul 3D din pagina Acasă și cei 6 roboți din laborator |
+| **Canvas 2D** | brațul robotic, previzualizarea din configurator, fundalul cu particule, imaginile din galerie |
+| **Web Audio API** | efectele sonore (sintetizate, fără fișiere audio) |
+| **localStorage** | memorarea mesajelor trimise și a preferinței pentru sunet |
 
 ## 5. Descrierea paginilor
 
 ### Acasă (`index.html`)
-- Ecran de încărcare animat.
-- Scenă 3D: o sferă din 900 de particule conectate, nucleu icosaedric, inele orbitale cu sateliți, cuburi și monede care plutesc. Camera urmărește mouse-ul (efect de paralaxă); la click apare un puls de energie.
-- Text „mașină de scris”, statistici cu numărătoare animată, bandă derulantă, carduri care se înclină 3D după mouse.
+- Scenă 3D: un robot pe o platformă luminoasă, cu trei roți dințate care se angrenează corect (vitezele de rotație respectă raportul numărului de dinți). Capul robotului urmărește mouse-ul; la click robotul sare și face cu mâna.
+- Titlu cu efect de mașină de scris, bandă derulantă, statistici animate, carduri cu efect de înclinare 3D.
 
 ### Informații (`informatii.html`)
-- Definiția AI, tab-uri pentru ramurile AI (Machine Learning, Deep Learning, NLP, Viziune computerizată, Robotică).
-- Carduri care se întorc (flip 3D CSS) cu concepte cheie.
-- **Demo rețea neuronală 3 → 4 → 1**: utilizatorul modifică intrările (venit, istoric de plăți, datorii), iar rețeaua calculează probabilitatea aprobării unui credit. Formula unui neuron: `y = σ(w₁x₁ + w₂x₂ + w₃x₃ + b)`, cu funcția sigmoidă `σ(x) = 1 / (1 + e⁻ˣ)`.
-- Cronologie animată (1950 – azi), cub 3D realizat doar din CSS.
+- Ce este un robot și din ce este format (tab-uri: senzori, controler, actuatori, energie, structură).
+- Tipuri de roboți pe carduri care se întorc în 3D, cronologie de la Leonardo da Vinci (1495) până azi, cele trei legi ale roboticii (Isaac Asimov), avantaje și provocări.
+- **Braț robotic interactiv**: un braț cu două segmente, controlat din glisoare sau prin click pe locul unde trebuie să ajungă. Folosește **cinematica directă** (din unghiuri calculăm poziția) și **cinematica inversă** (din poziție calculăm unghiurile, cu teorema cosinusului). Modul automat ridică o minge și o mută în alt loc.
 
-### AI & Finanțe (`finante.html`)
-- Bandă de cotații actualizată periodic.
-- **Grafic „live”**: prețul este simulat printr-un mers aleatoriu; peste el se desenează media mobilă pe 10 perioade și o predicție obținută prin **regresie liniară (metoda celor mai mici pătrate)** pe ultimele 25 de valori, cu bandă de încredere. Semnalul AI (CUMPĂRĂ / VINDE / AȘTEAPTĂ) depinde de panta dreptei.
-- **Calculator de dobândă compusă** cu grafic de bare pe ani: `sold = sold · (1 + r/12) + depunere_lunară`, aplicat lună de lună.
+### Aplicații (`aplicatii.html`)
+- Opt domenii în care se folosesc roboții (industrie, medicină, spațiu, agricultură etc.).
+- **Configurator de robot**: alegi sistemul de deplasare (roți, șenile, picioare, elice), senzorii, brațul, bateria și culoarea. Programul calculează greutatea, autonomia (din energia bateriei în Wh și consumul în W), viteza și costul estimat și desenează robotul animat.
 - Carusel automat de imagini.
 
 ### Galerie (`galerie.html`)
-- 12 imagini în layout de tip „masonry” (coloane CSS), efect de zoom și legendă la hover.
-- Filtrare pe categorii, lightbox cu navigare din săgeți, tasta Esc și glisare pe telefon.
+- 12 imagini în 4 categorii (industrie, explorare, casnici și umanoizi, tehnică), filtrare cu animație, lightbox cu navigare din tastatură (← → Esc).
 
 ### Laborator 3D (`laborator-3d.html`)
-- Șase modele 3D construite din cod: Nucleu AI, Robot asistent (clipește și salută), Rețea neuronală cu semnale care circulă, Grafic bursier 3D, Monedă cu textură desenată pe Canvas, ADN-ul datelor.
-- Controale: rotire automată, mod wireframe, alegerea culorii, viteza animației, resetarea camerei, **captură de ecran** (descarcă imaginea PNG), afișare FPS.
-
-### Quiz (`quiz.html`)
-- 10 întrebări alese aleatoriu din 13, răspunsuri amestecate, cronometru de 20 s, puncte bonus pentru viteză, explicații după fiecare răspuns.
-- Recordul se salvează în `localStorage`; la scor mare apar confetti.
+- Șase roboți construiți din forme geometrice și animați: robot asistent, braț industrial care mută cutii, rover pe Marte, dronă, angrenaj de roți dințate, robot-câine care merge.
+- Comenzi: rotire automată, wireframe, culoare, viteză, reset, captură de ecran (PNG); afișează FPS.
 
 ### Contact (`contact.html`)
-- Formular cu validare în timp real folosind expresii regulate (nume, e-mail, telefon românesc, subiect, mesaj de minimum 10 caractere, contor de caractere, acord GDPR).
-- Mesajele se salvează local (site static, fără server).
-- Hartă OpenStreetMap, acordeon cu întrebări frecvente.
+- Formular cu validare în timp real (nume, e-mail, telefon, subiect, mesaj, acord), contor de caractere, mesaj de succes.
+- Hartă OpenStreetMap și întrebări frecvente (acordeon).
 
 ### Elemente comune tuturor paginilor (`main.js`)
 - Meniu adaptiv (hamburger pe telefon), bară de progres la derulare, buton „înapoi sus”.
 - Animații la apariția elementelor (`IntersectionObserver`), tranziție între pagini.
 - Cursor personalizat, fundal cu particule care fug de mouse.
-- **Player de muzică**: 2 piese, volum, piesa următoare; poziția și starea se păstrează când treci de la o pagină la alta.
 - **Efecte sonore** sintetizate (hover, click, succes, eroare), care se pot opri din butonul 🔊.
-- **Chat-bot demonstrativ** („NEXUS Bot”) bazat pe reguli și expresii regulate.
 - Notificări de tip „toast”.
 
 ## 6. Resurse multimedia originale
 
-- **Imaginile** au fost generate prin artă procedurală cu HTML5 Canvas (`tools/genereaza-imagini.html`): rețea neuronală, creier digital, robot, matrice de date, grafic bursier, placă de circuit, galaxie de date, ochi AI, glob financiar, monede, unde de date, chatbot.
-- **Muzica** a fost compusă din cod cu Web Audio API (`tools/compune-muzica.html`), folosind oscilatoare, filtre, reverb și tobe sintetizate:
-  - *Neural Dreams* — La minor, 96 BPM (tema AI)
-  - *Algorithmic Market* — Re minor, 118 BPM (tema finanțe)
+- **Imaginile** au fost desenate prin artă procedurală cu HTML5 Canvas (`tools/genereaza-imagini.html`): braț robotic, rover pe Marte, dronă, robot umanoid, fabrică automatizată, roți dințate, robot-câine, robot aspirator, schița unui robot, mână robotică, robot asistent, placa de control.
+- **Modelele 3D** sunt construite direct în cod, din cutii, cilindri, sfere și roți dințate extrudate.
+- **Sunetele** sunt sintetizate în browser cu Web Audio API.
 
 Astfel, toate resursele sunt originale și nu există probleme de drepturi de autor.
 
@@ -126,13 +111,14 @@ Astfel, toate resursele sunt originale și nu există probleme de drepturi de au
 ## 8. Posibile dezvoltări ulterioare
 
 - Server (PHP / Node.js) pentru trimiterea reală a mesajelor din formular.
-- Conectarea la un API real de cotații bursiere.
-- Un model AI real antrenat în browser (de exemplu cu TensorFlow.js).
+- Braț robotic cu trei segmente și simularea gravitației.
+- Controlul unui robot real (Arduino) din pagină, prin Web Serial API.
 - Mod luminos / întunecat și traducere în limba engleză.
 
 ## 9. Bibliografie
 
 - Documentația MDN Web Docs — HTML, CSS, JavaScript, Canvas, Web Audio API: https://developer.mozilla.org
 - Documentația Three.js: https://threejs.org/docs
-- Stuart Russell, Peter Norvig — *Artificial Intelligence: A Modern Approach*
+- John J. Craig — *Introduction to Robotics: Mechanics and Control*
+- Isaac Asimov — *Eu, robotul*
 - Manualul de informatică (TIC) pentru liceu
