@@ -23,4 +23,6 @@ HTML5 · CSS3 · JavaScript · Three.js (WebGL) · Canvas 2D · Web Audio API (e
 
 Imaginile sunt originale, desenate prin cod (vezi `tools/genereaza-imagini.html`).
 
-Documentația completă: [`DOCUMENTATIE.md`](DOCUMENTATIE.md)
+Documentația completă: [`DOCUMENTATIE.md`](DOCUMENTATIE.md) · varianta Word: [`Documentatie-NEXUS-Robotics.docx`](Documentatie-NEXUS-Robotics.docx)
+
+**Elev:** Popescu Andrei-George-Constantin, clasa a XII-a A · **Profesor coordonator:** Petroescu Adriana · Colegiul Național de Informatică „Carmen Sylva” din Petroșani, 2026

@@ -4,7 +4,12 @@
 **Tema:** Roboții și robotica
 **Tip lucrare:** site web (produs informatic) cu mai multe pagini
 
-> Completează: Nume elev · Clasa · Liceul · Profesor coordonator · Anul școlar
+**Elev:** Popescu Andrei-George-Constantin, clasa a XII-a A
+**Profesor coordonator:** Petroescu Adriana
+**Unitatea de învățământ:** Colegiul Național de Informatică „Carmen Sylva” din Petroșani
+**Anul:** 2026
+
+> Varianta pentru tipărit (Word, alb-negru): [`Documentatie-NEXUS-Robotics.docx`](Documentatie-NEXUS-Robotics.docx)
 
 ---
 
@@ -18,7 +23,7 @@ Am ales această temă pentru că arată cât de importantă este programarea î
 
 1. Se deschide folderul proiectului.
 2. Dublu-click pe **`index.html`** (se deschide în Chrome, Edge sau Firefox).
-3. Nu este nevoie de server sau de instalări. Toate fișierele (inclusiv biblioteca Three.js) sunt locale, deci site-ul merge și **fără internet**. Doar fonturile Google și harta din pagina Contact au nevoie de conexiune; fără ea se folosesc fonturile sistemului.
+3. Nu este nevoie de server sau de instalări. Toate fișierele (inclusiv biblioteca Three.js) sunt locale, deci site-ul merge și **fără internet**. Doar harta din pagina Contact are nevoie de conexiune.
 4. Varianta online: https://andreipopescu-co.github.io/atestat-nexus/
 
 ## 3. Structura fișierelor
@@ -87,7 +92,7 @@ atestat-nexus/
 - Hartă OpenStreetMap și întrebări frecvente (acordeon).
 
 ### Elemente comune tuturor paginilor (`main.js`)
-- Meniu adaptiv (hamburger pe telefon), bară de progres la derulare, buton „înapoi sus”.
+- Meniu adaptiv (hamburger pe telefon), buton „înapoi sus”.
 - Animații discrete la apariția elementelor (`IntersectionObserver`), tranziție între pagini.
 - **Efecte sonore** sintetizate (click, succes, eroare), care se pot opri din butonul „Sunet”.
 - Notificări de tip „toast”.
@@ -103,7 +108,6 @@ Astfel, toate resursele sunt originale și nu există probleme de drepturi de au
 ## 7. Design, compatibilitate și accesibilitate
 
 - Design simplu și aerisit: fundal alb, text închis și o singură culoare de accent (portocaliu), fonturile sistemului (fără fonturi descărcate).
-
 - Design responsive: telefon, tabletă, laptop, monitor mare.
 - Testat în Chromium; funcționează în Chrome, Edge, Firefox.
 - Texte alternative (`alt`) pentru imagini, `aria-label` pentru butoane cu iconițe.
@@ -114,7 +118,7 @@ Astfel, toate resursele sunt originale și nu există probleme de drepturi de au
 - Server (PHP / Node.js) pentru trimiterea reală a mesajelor din formular.
 - Braț robotic cu trei segmente și simularea gravitației.
 - Controlul unui robot real (Arduino) din pagină, prin Web Serial API.
-- Mod luminos / întunecat și traducere în limba engleză.
+- Mod întunecat și traducere în limba engleză.
 
 ## 9. Bibliografie
 
