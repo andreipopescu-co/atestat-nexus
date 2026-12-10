@@ -12,37 +12,27 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const R = (a, b) => a + rnd() * (b - a);
 const TAU = Math.PI * 2;
 
-function bg(c1, c2, c3) {
-  const gr = g.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, W * 0.8);
-  gr.addColorStop(0, c1); gr.addColorStop(0.55, c2); gr.addColorStop(1, c3);
+// Stil „studio”: fundal deschis și curat, fără străluciri sau texte decorative
+function bg() {
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#f6f7f9'); gr.addColorStop(0.7, '#e9ecf0'); gr.addColorStop(1, '#dde1e7');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
 }
-function stars(nr, col = '255,255,255') {
-  for (let i = 0; i < nr; i++) {
-    g.fillStyle = `rgba(${col},${R(0.1, 0.7)})`;
-    g.beginPath(); g.arc(R(0, W), R(0, H), R(0.3, 1.6), 0, TAU); g.fill();
-  }
-}
+function stars() { /* fără cer înstelat */ }
 function glowDot(x, y, r, col, a = 1) {
-  const gr = g.createRadialGradient(x, y, 0, x, y, r * 4);
-  gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.25, `rgba(${col},${a * 0.5})`); gr.addColorStop(1, `rgba(${col},0)`);
-  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 4, 0, TAU); g.fill();
-  g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(x, y, r * 0.6, 0, TAU); g.fill();
+  g.fillStyle = `rgba(${col},${a})`; g.beginPath(); g.arc(x, y, r * 1.2, 0, TAU); g.fill();
 }
-function grid(col = 'rgba(0,240,255,0.06)', step = 40) {
-  g.strokeStyle = col; g.lineWidth = 1;
+function grid(col, step = 40) {
+  g.strokeStyle = 'rgba(31,36,48,0.05)'; g.lineWidth = 1;
   for (let x = 0; x < W; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
   for (let y = 0; y < H; y += step) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
 }
-function vignette() {
-  const gr = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.75);
-  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.65)');
-  g.fillStyle = gr; g.fillRect(0, 0, W, H);
-}
-function label(txt) {
-  g.font = '600 22px "DejaVu Sans Mono", monospace'; g.fillStyle = 'rgba(255,255,255,0.55)';
-  g.fillText(txt, 36, H - 36);
-}
+function vignette() { /* fără umbrire pe margini */ }
+function label() { /* fără etichete */ }
+// dezactivăm efectele de strălucire folosite în desene
+Object.defineProperty(g, 'shadowBlur', { get: () => 0, set: () => {} });
+const _gco = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalCompositeOperation');
+Object.defineProperty(g, 'globalCompositeOperation', { get() { return _gco.get.call(g); }, set(v) { _gco.set.call(g, v === 'lighter' ? 'source-over' : v); } });
 
 const ART = {
   // ---- helpers pentru piese de robot ----
@@ -74,10 +64,9 @@ const ART = {
     }
     g.closePath(); g.fill();
     g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2; g.stroke();
-    g.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.beginPath(); g.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.15, 0, TAU); g.fill(); }
-    g.beginPath(); g.arc(0, 0, r * 0.14, 0, TAU); g.fill();
-    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#e8ebef'; // găurile au culoarea fundalului
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.beginPath(); g.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.15, 0, TAU); g.fill(); g.stroke(); }
+    g.beginPath(); g.arc(0, 0, r * 0.14, 0, TAU); g.fill(); g.stroke();
     g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r * 0.72, 0, TAU); g.stroke();
     g.restore();
   },
@@ -162,12 +151,12 @@ const ART = {
     // oraș
     for (let i = 0; i < 40; i++) {
       const w = R(30, 80), h = R(60, 260), x = i * 32 - 20;
-      g.fillStyle = `rgb(${Math.floor(R(8, 18))},${Math.floor(R(12, 24))},${Math.floor(R(30, 45))})`; g.fillRect(x, H - h, w, h);
-      for (let wy = H - h + 10; wy < H - 10; wy += 16) for (let wx = x + 6; wx < x + w - 8; wx += 12) if (rnd() > 0.65) { g.fillStyle = `rgba(255,${Math.floor(R(180, 230))},120,${R(0.4, 0.9)})`; g.fillRect(wx, wy, 5, 7); }
+      const sh = Math.floor(R(196, 218)); g.fillStyle = `rgb(${sh},${sh + 4},${sh + 10})`; g.fillRect(x, H - h, w, h);
+      for (let wy = H - h + 10; wy < H - 10; wy += 16) for (let wx = x + 6; wx < x + w - 8; wx += 12) if (rnd() > 0.5) { g.fillStyle = `rgba(120,135,160,${R(0.25, 0.5)})`; g.fillRect(wx, wy, 5, 7); }
     }
     const cx = 600, cy = 320;
     // con de lumină
-    const lc = g.createLinearGradient(0, cy, 0, H); lc.addColorStop(0, 'rgba(0,229,255,0.28)'); lc.addColorStop(1, 'rgba(0,229,255,0)');
+    const lc = g.createLinearGradient(0, cy, 0, H); lc.addColorStop(0, 'rgba(217,84,30,0.18)'); lc.addColorStop(1, 'rgba(217,84,30,0)');
     g.fillStyle = lc; g.beginPath(); g.moveTo(cx - 10, cy + 50); g.lineTo(cx + 10, cy + 50); g.lineTo(cx + 180, H); g.lineTo(cx - 180, H); g.fill();
     const rot = [[-250, -60], [250, -60], [-200, 60], [200, 60]];
     g.strokeStyle = '#2b3245'; g.lineWidth = 16; g.lineCap = 'round';
@@ -259,7 +248,7 @@ const ART = {
   'robot-caine'() {
     bg('#1b2b33', '#0a1216', '#020405'); ART._floor(600, 'rgba(0,229,255,0.08)');
     const cx = 600, cy = 380;
-    g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(cx, 690, 300, 26, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.ellipse(cx, 690, 300, 26, 0, 0, TAU); g.fill();
     // picioare (fundal)
     const leg = (hx, kx, ky, fx, shade) => { const c1 = shade ? '#2a3140' : '#3a4256', c2 = shade ? '#6b778f' : '#c9d3e6'; ART._limb(hx, cy + 40, kx, ky, 34, c1, c2); ART._limb(kx, ky, fx, 680, 26, c1, c2); ART._joint(kx, ky, 15, shade ? '#7a869e' : '#c9d3e6'); g.fillStyle = '#111'; g.beginPath(); g.ellipse(fx, 684, 20, 8, 0, 0, TAU); g.fill(); };
     leg(cx - 150, cx - 120, 540, cx - 170, true); leg(cx + 150, cx + 190, 540, cx + 140, true);
@@ -279,13 +268,12 @@ const ART = {
 
   'robot-aspirator'() {
     // parchet
-    for (let y = 0; y < H; y += 60) for (let x = -((y / 60) % 2) * 120; x < W; x += 240) { g.fillStyle = `rgb(${Math.floor(R(110, 140))},${Math.floor(R(72, 90))},${Math.floor(R(40, 52))})`; g.fillRect(x, y, 238, 58); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.strokeRect(x, y, 238, 58); }
-    g.fillStyle = 'rgba(10,8,6,0.45)'; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 60) for (let x = -((y / 60) % 2) * 120; x < W; x += 240) { g.fillStyle = `rgb(${Math.floor(R(214, 228))},${Math.floor(R(186, 200))},${Math.floor(R(150, 164))})`; g.fillRect(x, y, 238, 58); g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1; g.strokeRect(x, y, 238, 58); }
     // zona curățată
-    g.strokeStyle = 'rgba(0,229,255,0.65)'; g.lineWidth = 3; g.setLineDash([12, 10]);
+    g.strokeStyle = 'rgba(31,36,48,0.35)'; g.lineWidth = 3; g.setLineDash([12, 10]);
     g.beginPath(); g.moveTo(120, 120); for (let i = 0; i < 5; i++) { g.lineTo(1080, 120 + i * 120); g.lineTo(1080, 180 + i * 120); g.lineTo(120, 180 + i * 120); g.lineTo(120, 240 + i * 120); } g.stroke(); g.setLineDash([]);
     const cx = 660, cy = 420;
-    g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.arc(cx + 12, cy + 16, 160, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(0,0,0,0.18)'; g.beginPath(); g.arc(cx + 12, cy + 16, 160, 0, TAU); g.fill();
     const d = g.createRadialGradient(cx - 50, cy - 60, 10, cx, cy, 160); d.addColorStop(0, '#4a5268'); d.addColorStop(1, '#11141c');
     g.fillStyle = d; g.beginPath(); g.arc(cx, cy, 155, 0, TAU); g.fill();
     g.strokeStyle = '#8b95aa'; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, 150, Math.PI * 1.15, Math.PI * 1.85); g.stroke();

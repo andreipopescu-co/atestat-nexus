@@ -1,9 +1,8 @@
 /* =========================================================
    NEXUS Robotics — script comun pentru toate paginile
-   - ecran de încărcare, meniu, efecte la scroll
-   - cursor personalizat, fundal cu particule
+   - meniu, animații la derulare, buton „sus”
    - efecte sonore generate cu Web Audio API
-   - notificări, contoare, efect mașină de scris
+   - notificări, contoare animate
    ========================================================= */
 (function () {
   'use strict';
@@ -63,11 +62,6 @@
   }
   window.toast = toast;
 
-  /* ================= ECRAN DE ÎNCĂRCARE ================= */
-  function hideLoader() { const l = $('#loader'); if (l) setTimeout(() => l.classList.add('hidden'), 350); }
-  if (document.readyState === 'complete') hideLoader(); else window.addEventListener('load', hideLoader);
-  setTimeout(hideLoader, 4000); // siguranță
-
   document.addEventListener('DOMContentLoaded', () => {
     /* ---------- Navigație ---------- */
     const page = document.body.dataset.page;
@@ -75,14 +69,11 @@
     const nav = $('.navbar'), burger = $('.hamburger'), links = $('.nav-links');
     if (burger) burger.addEventListener('click', () => { burger.classList.toggle('open'); links.classList.toggle('open'); SFX.click(); });
 
-    /* ---------- Bara progres + navbar la scroll + buton sus ---------- */
-    const prog = document.createElement('div'); prog.id = 'scroll-progress'; document.body.appendChild(prog);
+    /* ---------- Navbar la scroll + buton sus ---------- */
     const top = document.createElement('button'); top.id = 'to-top'; top.className = 'icon-btn'; top.innerHTML = '↑'; top.title = 'Înapoi sus';
     document.body.appendChild(top);
     top.onclick = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); SFX.whoosh(); };
     const onScroll = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
       nav && nav.classList.toggle('scrolled', scrollY > 30);
       top.classList.toggle('show', scrollY > 600);
     };
@@ -91,7 +82,7 @@
     /* ---------- Buton efecte sonore ---------- */
     const sfxBtn = $('#sfx-toggle');
     if (sfxBtn) {
-      const upd = () => { sfxBtn.classList.toggle('off', !SFX.enabled); sfxBtn.textContent = SFX.enabled ? '🔊' : '🔇'; };
+      const upd = () => { sfxBtn.classList.toggle('off', !SFX.enabled); sfxBtn.textContent = SFX.enabled ? 'Sunet: pornit' : 'Sunet: oprit'; };
       upd();
       sfxBtn.onclick = () => { SFX.toggle(!SFX.enabled); upd(); SFX.init(); SFX.click(); toast(SFX.enabled ? 'Efecte sonore pornite' : 'Efecte sonore oprite'); };
     }
@@ -116,43 +107,7 @@
     }), { threshold: 0.5 });
     $$('[data-count]').forEach(el => cio.observe(el));
 
-    /* ---------- Efect mașină de scris ---------- */
-    $$('[data-type]').forEach(el => {
-      const words = el.dataset.type.split('|'); let w = 0, c = 0, del = false;
-      (function tick() {
-        const word = words[w];
-        el.textContent = word.slice(0, c);
-        if (!del && c === word.length) { del = true; return setTimeout(tick, 1800); }
-        if (del && c === 0) { del = false; w = (w + 1) % words.length; }
-        c += del ? -1 : 1;
-        setTimeout(tick, del ? 35 : 75);
-      })();
-    });
-
-    /* ---------- Carduri cu înclinare 3D + strălucire ---------- */
-    $$('[data-tilt]').forEach(card => {
-      if (!card.querySelector('.shine')) { const s = document.createElement('div'); s.className = 'shine'; card.appendChild(s); }
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-6px)`;
-        card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
-      });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-    });
-
-    /* ---------- Efect "ripple" pe butoane ---------- */
-    $$('.btn').forEach(b => b.addEventListener('click', e => {
-      const r = b.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height);
-      s.className = 'ripple'; s.style.width = s.style.height = d + 'px';
-      s.style.left = e.clientX - r.left - d / 2 + 'px'; s.style.top = e.clientY - r.top - d / 2 + 'px';
-      b.appendChild(s); setTimeout(() => s.remove(), 600);
-    }));
-
-    /* ---------- Sunete la hover/click ---------- */
-    document.addEventListener('mouseover', e => {
-      const t = e.target.closest('a, button, .card, .g-item, .flip');
-      if (t && t !== SFX._last) { SFX._last = t; SFX.hover(); }
-    });
+    /* ---------- Sunet la click ---------- */
     document.addEventListener('click', e => { if (e.target.closest('a, button')) SFX.click(); });
 
     /* ---------- Tranziție între pagini ---------- */
@@ -163,46 +118,6 @@
       setTimeout(() => { location.href = a.getAttribute('href'); }, 300);
     }));
     window.addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('page-leave'); });
-
-    /* ---------- Cursor personalizat ---------- */
-    if (matchMedia('(hover: hover)').matches) {
-      const dot = document.createElement('div'), ring = document.createElement('div');
-      dot.className = 'cursor-dot'; ring.className = 'cursor-ring';
-      document.body.append(dot, ring);
-      let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-      window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
-      (function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-      document.addEventListener('mouseover', e => ring.classList.toggle('hover', !!e.target.closest('a, button, .g-item, [data-tilt], .flip, input, textarea, select')));
-    }
-
-    /* ---------- Fundal cu particule conectate ---------- */
-    const bc = document.createElement('canvas'); bc.id = 'bg-canvas'; document.body.prepend(bc);
-    const glow = document.createElement('div'); glow.className = 'bg-glow'; document.body.prepend(glow);
-    const g = bc.getContext('2d'); let W, H, parts = [];
-    const mouse = { x: -999, y: -999 };
-    function resize() {
-      W = bc.width = innerWidth; H = bc.height = innerHeight;
-      const n = Math.min(90, Math.floor(W * H / 16000));
-      parts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .4 }));
-    }
-    resize(); window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-    (function draw() {
-      g.clearRect(0, 0, W, H);
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (dm < 140) { p.x += (p.x - mouse.x) / dm; p.y += (p.y - mouse.y) / dm; }
-        g.fillStyle = 'rgba(150,200,255,.6)'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill();
-        for (let j = i + 1; j < parts.length; j++) {
-          const q = parts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 120) { g.strokeStyle = `rgba(0,229,255,${(1 - d / 120) * 0.18})`; g.lineWidth = 1; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); }
-        }
-      }
-      requestAnimationFrame(draw);
-    })();
 
     /* ---------- Anul curent în subsol ---------- */
     $$('.year').forEach(y => y.textContent = new Date().getFullYear());

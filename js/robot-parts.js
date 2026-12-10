@@ -28,8 +28,8 @@ window.RobotParts = (function () {
   // M(opțiuni, esteAccent) creează materialele; accent = culoarea ochilor
   function robot(M, accent) {
     const g = new THREE.Group();
-    const body = M({ color: 0xdfe8ff, metalness: 0.6, roughness: 0.25 });
-    const dark = M({ color: 0x1a2140, metalness: 0.5, roughness: 0.4 });
+    const body = M({ color: 0xe3e6eb, metalness: 0.3, roughness: 0.4 });
+    const dark = M({ color: 0x2f3542, metalness: 0.4, roughness: 0.5 });
     const glow = new THREE.MeshBasicMaterial({ color: accent });
     M.registerAccent && M.registerAccent(glow);
     const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
@@ -45,7 +45,7 @@ window.RobotParts = (function () {
     const eyes = [-0.35, 0.35].map(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 24), glow); e.position.set(x, 0.05, 0.72); head.add(e); return e; });
     [-1, 1].forEach(s => { const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.2, 24), dark); ear.rotation.z = Math.PI / 2; ear.position.x = s * 0.95; head.add(ear); });
     const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6), dark); antenna.position.y = 0.9; head.add(antenna);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff4fd8 })); tip.position.y = 1.22; head.add(tip);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), glow); tip.position.y = 1.22; head.add(tip);
 
     const arms = [-1, 1].map(s => {
       const a = new THREE.Group(); a.position.set(s * 1.15, -0.1, 0); g.add(a);
@@ -64,7 +64,6 @@ window.RobotParts = (function () {
       arms[0].rotation.z = -0.15 + Math.sin(t * 2) * 0.1;
       arms[1].rotation.z = 0.3 + Math.abs(Math.sin(t * (3 + w * 4))) * (1.6 + w * 0.6);
       const blink = (t % 3.5) < 0.12 ? 0.1 : 1; eyes.forEach(e => e.scale.setScalar(1 + w * 0.6).setY(blink));
-      tip.material.color.setHSL((t * 0.2) % 1, 1, 0.6);
       g.userData.wave *= 0.97;
     };
     return g;

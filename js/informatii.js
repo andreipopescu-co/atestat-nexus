@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function goTo(px, py) {
     const s = ik(px, py);
-    if (!s) { $('arm-msg').textContent = '⛔ Punct în afara zonei de lucru.'; window.NexusSFX && NexusSFX.error(); return false; }
+    if (!s) { $('arm-msg').textContent = 'Punct în afara zonei de lucru.'; window.NexusSFX && NexusSFX.error(); return false; }
     [t1, t2] = s; target = { x: px, y: py };
     $('arm-msg').textContent = `Țintă: θ₁ = ${Math.round(deg(t1))}°, θ₂ = ${Math.round(deg(t2))}°`;
     return true;
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const r = cv.getBoundingClientRect(); auto = false;
     if (goTo(e.clientX - r.left, e.clientY - r.top)) window.NexusSFX && NexusSFX.tone(500, 0.08, 'square', 0.04, 800);
   });
-  $('arm-auto').addEventListener('click', () => { auto = !auto; step = 0; wait = 0; $('arm-auto').textContent = auto ? '⏸ Oprește demonstrația' : '▶ Demonstrație automată'; });
+  $('arm-auto').addEventListener('click', () => { auto = !auto; step = 0; wait = 0; $('arm-auto').textContent = auto ? 'Oprește demonstrația' : 'Demonstrație automată'; });
 
   // Demonstrația automată: ia bila, o duce în partea cealaltă, o lasă
   function autoStep() {
@@ -101,45 +101,45 @@ document.addEventListener('DOMContentLoaded', () => {
   function draw() {
     g.clearRect(0, 0, W, H);
     // grilă
-    g.strokeStyle = 'rgba(120,160,255,0.06)'; g.lineWidth = 1;
+    g.strokeStyle = '#eef0f3'; g.lineWidth = 1;
     for (let x = 0; x < W; x += 30) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     for (let y = 0; y < H; y += 30) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
     // zona de lucru
-    g.setLineDash([6, 6]); g.strokeStyle = 'rgba(0,229,255,0.25)';
+    g.setLineDash([6, 6]); g.strokeStyle = '#c5cad3';
     g.beginPath(); g.arc(base.x, base.y, 2 * L, Math.PI, 0); g.stroke(); g.setLineDash([]);
     // podea
-    g.fillStyle = 'rgba(0,229,255,0.07)'; g.fillRect(0, base.y + 6, W, H - base.y);
-    g.strokeStyle = 'rgba(0,229,255,0.5)'; g.beginPath(); g.moveTo(0, base.y + 6); g.lineTo(W, base.y + 6); g.stroke();
+    g.fillStyle = '#f4f5f7'; g.fillRect(0, base.y + 6, W, H - base.y);
+    g.strokeStyle = '#9aa3b2'; g.beginPath(); g.moveTo(0, base.y + 6); g.lineTo(W, base.y + 6); g.stroke();
     // țintă
     if (target) {
-      g.strokeStyle = '#ffd166'; g.lineWidth = 2;
+      g.strokeStyle = '#1f2430'; g.lineWidth = 2;
       g.beginPath(); g.arc(target.x, target.y, 10, 0, 7); g.moveTo(target.x - 16, target.y); g.lineTo(target.x + 16, target.y); g.moveTo(target.x, target.y - 16); g.lineTo(target.x, target.y + 16); g.stroke();
     }
     const p = fk(a1, a2);
     // bila
-    g.fillStyle = '#19f0a0'; g.shadowColor = '#19f0a0'; g.shadowBlur = 16;
-    g.beginPath(); g.arc(ball.x, ball.y, 10, 0, 7); g.fill(); g.shadowBlur = 0;
+    g.fillStyle = '#2f7d4f';
+    g.beginPath(); g.arc(ball.x, ball.y, 10, 0, 7); g.fill();
     // bază
-    g.fillStyle = '#20263a'; g.beginPath(); g.moveTo(base.x - 46, base.y + 6); g.lineTo(base.x + 46, base.y + 6); g.lineTo(base.x + 26, base.y - 16); g.lineTo(base.x - 26, base.y - 16); g.fill();
+    g.fillStyle = '#3a4150'; g.beginPath(); g.moveTo(base.x - 46, base.y + 6); g.lineTo(base.x + 46, base.y + 6); g.lineTo(base.x + 26, base.y - 16); g.lineTo(base.x - 26, base.y - 16); g.fill();
     // segmente
     const seg = (x1, y1, x2, y2, w) => {
-      const gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, '#ff8a2a'); gr.addColorStop(1, '#ffb060');
+      const gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, '#d9541e'); gr.addColorStop(1, '#d9541e');
       g.strokeStyle = gr; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
     };
     seg(base.x, base.y, p.ex, p.ey, 22); seg(p.ex, p.ey, p.x, p.y, 16);
     // gheara
     const ang = a1 + a2, open = 0.55 - grip * 0.4;
-    g.strokeStyle = '#c9d3e6'; g.lineWidth = 5;
+    g.strokeStyle = '#3a4150'; g.lineWidth = 5;
     [-1, 1].forEach(s => { const a = ang + s * open; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + Math.cos(a) * 22, p.y - Math.sin(a) * 22); g.stroke(); });
     // articulații
     [[base.x, base.y, 13], [p.ex, p.ey, 11], [p.x, p.y, 7]].forEach(([x, y, r]) => {
-      g.fillStyle = '#c9d3e6'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-      g.fillStyle = '#1b2030'; g.beginPath(); g.arc(x, y, r * 0.4, 0, 7); g.fill();
+      g.fillStyle = '#3a4150'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, r * 0.4, 0, 7); g.fill();
     });
     // arce de unghi
-    g.strokeStyle = 'rgba(178,75,255,0.8)'; g.lineWidth = 2;
+    g.strokeStyle = '#5d6675'; g.lineWidth = 2;
     g.beginPath(); g.arc(base.x, base.y, 34, -a1, 0, a1 < 0); g.stroke();
-    g.fillStyle = '#c77dff'; g.font = '13px "JetBrains Mono", monospace'; g.fillText('θ₁', base.x + 40, base.y - 12);
+    g.fillStyle = '#5d6675'; g.font = '13px Consolas, monospace'; g.fillText('θ₁', base.x + 40, base.y - 12);
     g.fillText('θ₂', p.ex + 14, p.ey - 14);
     // poziția vârfului, în cm
     const xcm = ((p.x - base.x) / L * CM).toFixed(1), ycm = ((base.y - p.y) / L * CM).toFixed(1);

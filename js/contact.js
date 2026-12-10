@@ -39,8 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('nexus-mesaje', JSON.stringify(msgs));
       $('success-text').textContent = `Mulțumim, ${$('f-name').value.trim().split(' ')[0]}! Îți vom răspunde la ${$('f-email').value.trim()}. (Mesaje salvate în acest browser: ${msgs.length})`;
       form.style.display = 'none'; $('form-success').style.display = 'block';
-      window.NexusSFX && NexusSFX.success(); toast('Mesaj trimis! 🎉', 'success');
-      btn.disabled = false; btn.textContent = 'Trimite mesajul ✈';
+      window.NexusSFX && NexusSFX.success(); toast('Mesaj trimis!', 'success');
+      btn.disabled = false; btn.textContent = 'Trimite mesajul';
     }, 1200);
   });
   $('f-new').onclick = () => {

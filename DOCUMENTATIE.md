@@ -34,7 +34,7 @@ atestat-nexus/
 ├── 404.html              Pagina „nu există” (GitHub Pages)
 ├── css/style.css         Stilurile întregului site
 ├── js/
-│   ├── main.js           Cod comun: meniu, animații, cursor, particule, sunete
+│   ├── main.js           Cod comun: meniu, animații, contoare, sunete
 │   ├── robot-parts.js    Piese 3D refolosite: robotul și roțile dințate
 │   ├── hero3d.js         Scena 3D din pagina Acasă
 │   ├── informatii.js     Tab-uri, carduri, simularea brațului robotic
@@ -55,15 +55,15 @@ atestat-nexus/
 | **CSS3** | variabile, Flexbox, Grid, transformări 3D (carduri care se întorc, cub), animații `@keyframes`, design responsive |
 | **JavaScript** | toată interactivitatea, fără biblioteci externe (în afară de Three.js) |
 | **Three.js (WebGL)** | robotul 3D din pagina Acasă și cei 6 roboți din laborator |
-| **Canvas 2D** | brațul robotic, previzualizarea din configurator, fundalul cu particule, imaginile din galerie |
+| **Canvas 2D** | brațul robotic, previzualizarea din configurator, imaginile din galerie |
 | **Web Audio API** | efectele sonore (sintetizate, fără fișiere audio) |
 | **localStorage** | memorarea mesajelor trimise și a preferinței pentru sunet |
 
 ## 5. Descrierea paginilor
 
 ### Acasă (`index.html`)
-- Scenă 3D: un robot pe o platformă luminoasă, cu trei roți dințate care se angrenează corect (vitezele de rotație respectă raportul numărului de dinți). Capul robotului urmărește mouse-ul; la click robotul sare și face cu mâna.
-- Titlu cu efect de mașină de scris, bandă derulantă, statistici animate, carduri cu efect de înclinare 3D.
+- Scenă 3D: un robot pe o platformă, cu trei roți dințate care se angrenează corect (vitezele de rotație respectă raportul numărului de dinți). Capul robotului urmărește mouse-ul; la click robotul sare și face cu mâna.
+- Statistici animate (contoare), carduri cu legături către celelalte pagini.
 
 ### Informații (`informatii.html`)
 - Ce este un robot și din ce este format (tab-uri: senzori, controler, actuatori, energie, structură).
@@ -88,9 +88,8 @@ atestat-nexus/
 
 ### Elemente comune tuturor paginilor (`main.js`)
 - Meniu adaptiv (hamburger pe telefon), bară de progres la derulare, buton „înapoi sus”.
-- Animații la apariția elementelor (`IntersectionObserver`), tranziție între pagini.
-- Cursor personalizat, fundal cu particule care fug de mouse.
-- **Efecte sonore** sintetizate (hover, click, succes, eroare), care se pot opri din butonul 🔊.
+- Animații discrete la apariția elementelor (`IntersectionObserver`), tranziție între pagini.
+- **Efecte sonore** sintetizate (click, succes, eroare), care se pot opri din butonul „Sunet”.
 - Notificări de tip „toast”.
 
 ## 6. Resurse multimedia originale
@@ -101,7 +100,9 @@ atestat-nexus/
 
 Astfel, toate resursele sunt originale și nu există probleme de drepturi de autor.
 
-## 7. Compatibilitate și accesibilitate
+## 7. Design, compatibilitate și accesibilitate
+
+- Design simplu și aerisit: fundal alb, text închis și o singură culoare de accent (portocaliu), fonturile sistemului (fără fonturi descărcate).
 
 - Design responsive: telefon, tabletă, laptop, monitor mare.
 - Testat în Chromium; funcționează în Chrome, Edge, Firefox.
