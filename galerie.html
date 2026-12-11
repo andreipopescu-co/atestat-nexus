@@ -74,24 +74,33 @@
           <p class="lead">Două clipuri scurte despre roboți. Fișierele video sunt incluse în proiect (folderul <span class="mono">assets/video</span>), așa că merg și online, și offline, fără internet.</p>
         </div>
         <div class="videos">
-          <figure class="video-card reveal">
-            <video controls preload="metadata" playsinline poster="assets/video/roboti-cinematic.jpg">
-              <source src="assets/video/roboti-cinematic.mp4" type="video/mp4">
-              Browserul tău nu poate reda acest video. <a href="assets/video/roboti-cinematic.mp4">Descarcă fișierul MP4</a>.
-            </video>
+          <figure class="video-card video-wide reveal">
+            <div class="video-frame" style="--ar:1382/576">
+              <video controls playsinline preload="none" width="1382" height="576" poster="assets/video/roboti-cinematic.jpg" aria-label="Video: Anatomia unui robot umanoid">
+                <source src="assets/video/roboti-cinematic-mobil.mp4" type="video/mp4" media="(max-width: 760px)">
+                <source src="assets/video/roboti-cinematic.mp4" type="video/mp4">
+                Browserul tău nu poate reda acest video. <a href="assets/video/roboti-cinematic.mp4">Descarcă fișierul MP4</a>.
+              </video>
+            </div>
             <figcaption>
+              <span class="video-time mono">0:29</span>
               <h4>Anatomia unui robot umanoid</h4>
-              <p>Prezentare cinematică a componentelor unui robot umanoid: unitatea craniană, porturile de date, actuatoarele brațelor, celula de energie și servomotorul antebrațului. Durată: 0:29.</p>
+              <p class="video-hint">Clip lat: rotește telefonul sau apasă butonul de ecran complet pentru imagine mare.</p>
+              <p>Prezentare cinematică a componentelor unui robot umanoid: unitatea craniană, porturile de date, actuatoarele brațelor, celula de energie și servomotorul antebrațului.</p>
             </figcaption>
           </figure>
-          <figure class="video-card reveal delay-1">
-            <video controls preload="metadata" playsinline poster="assets/video/roboti-industriali.jpg">
-              <source src="assets/video/roboti-industriali.mp4" type="video/mp4">
-              Browserul tău nu poate reda acest video. <a href="assets/video/roboti-industriali.mp4">Descarcă fișierul MP4</a>.
-            </video>
+          <figure class="video-card video-square reveal delay-1">
+            <div class="video-frame" style="--ar:1/1">
+              <video controls playsinline preload="none" width="720" height="720" poster="assets/video/roboti-industriali.jpg" aria-label="Video: De la brațe industriale la umanoizi">
+                <source src="assets/video/roboti-industriali-mobil.mp4" type="video/mp4" media="(max-width: 760px)">
+                <source src="assets/video/roboti-industriali.mp4" type="video/mp4">
+                Browserul tău nu poate reda acest video. <a href="assets/video/roboti-industriali.mp4">Descarcă fișierul MP4</a>.
+              </video>
+            </div>
             <figcaption>
+              <span class="video-time mono">0:12</span>
               <h4>De la brațe industriale la umanoizi</h4>
-              <p>Brațe robotice de sudură și manipulare, roboți colaborativi și roboți umanoizi care merg și aleargă. Durată: 0:12.</p>
+              <p>Brațe robotice de sudură și manipulare, roboți colaborativi și roboți umanoizi care merg și aleargă.</p>
             </figcaption>
           </figure>
         </div>
@@ -153,5 +162,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/galerie.js"></script>
+  <script src="js/video.js"></script>
 </body>
 </html>

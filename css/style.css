@@ -195,15 +195,38 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .g-item.hide { display: none; }
 .g-item.pop { animation: fade-in .3s ease; }
 
-/* Videoclipuri */
-.videos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+/* Videoclipuri — fiecare clip își păstrează proporția (2.4:1 și 1:1) și se încadrează pe orice ecran */
+.videos { display: grid; gap: 22px; }
 .video-card { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.video-card video { display: block; width: 100%; background: #000; max-height: 70vh; }
-.video-card figcaption { padding: 16px 18px 18px; }
+.video-frame { position: relative; background: #fff; display: flex; justify-content: center; }
+.video-frame video {
+  display: block; height: auto; aspect-ratio: var(--ar);
+  /* lățimea maximă = cât încape pe înălțimea ecranului, deci clipul nu iese niciodată din ecran */
+  width: min(100%, calc((100svh - 120px) * var(--ar)));
+  object-fit: contain; background: #fff;
+}
+.video-card figcaption { padding: 16px 20px 20px; }
 .video-card h4 { margin: 0 0 6px; }
-.video-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.video-card p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 70ch; }
+.video-time { float: right; margin-left: 12px; font-size: .8rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
+.video-wide .video-frame { border-bottom: 1px solid var(--border); }
+/* clipul pătrat: video în stânga, text în dreapta pe ecrane late */
+.video-square { display: grid; grid-template-columns: minmax(0, 440px) 1fr; align-items: center; }
+.video-square .video-frame { border-right: 1px solid var(--border); }
+.video-square figcaption { padding: 24px 28px; }
+.video-hint { display: none; font-size: .82rem !important; color: var(--accent-dark) !important; margin: 0 0 6px !important; }
+@media (max-width: 760px) and (orientation: portrait) { .video-hint { display: block; } }
 .video-note { margin: 16px 0 0; font-size: .85rem; color: var(--muted); }
-@media (max-width: 800px) { .videos { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .video-square { grid-template-columns: 1fr; }
+  .video-square .video-frame { border-right: 0; border-bottom: 1px solid var(--border); }
+  .video-square figcaption { padding: 16px 20px 20px; }
+  .video-card p { font-size: .92rem; }
+}
+/* telefon ținut orizontal: clipul ocupă înălțimea ecranului, fără să fie tăiat */
+@media (max-height: 500px) and (orientation: landscape) {
+  .video-frame video { width: min(100%, calc((100svh - 80px) * var(--ar))); }
+}
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(20, 22, 28, .92); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: .25s; }

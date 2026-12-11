@@ -45,6 +45,7 @@ atestat-nexus/
 │   ├── informatii.js     Tab-uri, carduri, simularea brațului robotic
 │   ├── aplicatii.js      Configuratorul de robot și caruselul
 │   ├── galerie.js        Filtre și lightbox
+│   ├── video.js          Încărcarea și redarea videoclipurilor
 │   ├── lab3d.js          Laboratorul 3D
 │   ├── contact.js        Validarea formularului și FAQ
 │   └── lib/              Three.js r147 + OrbitControls (licență MIT)
@@ -84,6 +85,12 @@ atestat-nexus/
 ### Galerie (`galerie.html`)
 - 12 imagini în 4 categorii (industrie, explorare, casnici și umanoizi, tehnică), filtrare cu animație, lightbox cu navigare din tastatură (← → Esc).
 - Secțiunea „Videoclipuri”: două clipuri MP4 (H.264/AAC) redate cu elementul HTML5 `<video>`, cu imagine de previzualizare (`poster`). Fișierele sunt în `assets/video/` și au căi relative, deci merg și pe GitHub Pages, și offline, deschizând fișierele local. Sursa clipurilor: TikTok; drepturile aparțin autorilor originali, utilizare în scop educativ.
+- Optimizare după dispozitiv (`js/video.js` + CSS):
+  - fiecare clip are câte două variante: originală (calculator, tabletă) și „-mobil”, mai mică (2,7 MB în loc de 7 MB, respectiv 0,7 MB în loc de 1,2 MB); browserul o alege singur cu `<source media="(max-width: 760px)">`;
+  - nimic nu se descarcă până nu ajungi aproape de clip (`preload="none"`, apoi `metadata` prin `IntersectionObserver`); în modul „economisire date” nu se preîncarcă nimic;
+  - încadrare: fiecare clip își păstrează proporția (2,4:1 și 1:1) prin `aspect-ratio`, iar lățimea e limitată astfel încât clipul să încapă întreg pe înălțimea ecranului (ex. telefon ținut orizontal);
+  - pe ecrane late clipul pătrat stă lângă text; pe telefon, clipurile stau unul sub altul;
+  - rulează un singur clip odată, iar clipul se pune pe pauză când derulezi mai departe.
 
 ### Laborator 3D (`laborator-3d.html`)
 - Șase roboți construiți din forme geometrice și animați: robot asistent, braț industrial care mută cutii, rover pe Marte, dronă, angrenaj de roți dințate, robot-câine care merge.
