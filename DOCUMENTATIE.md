@@ -33,7 +33,7 @@ atestat-nexus/
 ├── index.html            Acasă
 ├── informatii.html       Informații despre roboți
 ├── aplicatii.html        Aplicații + configurator de robot
-├── galerie.html          Galerie de imagini
+├── galerie.html          Galerie de imagini și videoclipuri
 ├── laborator-3d.html     Laborator 3D
 ├── contact.html          Contact
 ├── 404.html              Pagina „nu există” (GitHub Pages)
@@ -49,6 +49,7 @@ atestat-nexus/
 │   ├── contact.js        Validarea formularului și FAQ
 │   └── lib/              Three.js r147 + OrbitControls (licență MIT)
 ├── assets/img/           12 imagini JPG + favicon SVG
+├── assets/video/         2 videoclipuri MP4 + imagini de previzualizare
 └── tools/genereaza-imagini.html   Programul care a desenat imaginile
 ```
 
@@ -82,6 +83,7 @@ atestat-nexus/
 
 ### Galerie (`galerie.html`)
 - 12 imagini în 4 categorii (industrie, explorare, casnici și umanoizi, tehnică), filtrare cu animație, lightbox cu navigare din tastatură (← → Esc).
+- Secțiunea „Videoclipuri”: două clipuri MP4 (H.264/AAC) redate cu elementul HTML5 `<video>`, cu imagine de previzualizare (`poster`). Fișierele sunt în `assets/video/` și au căi relative, deci merg și pe GitHub Pages, și offline, deschizând fișierele local. Sursa clipurilor: TikTok; drepturile aparțin autorilor originali, utilizare în scop educativ.
 
 ### Laborator 3D (`laborator-3d.html`)
 - Șase roboți construiți din forme geometrice și animați: robot asistent, braț industrial care mută cutii, rover pe Marte, dronă, angrenaj de roți dințate, robot-câine care merge.
