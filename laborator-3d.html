@@ -35,7 +35,7 @@
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">Acasă</a> / Laborator 3D</div>
         <h1 class="reveal">Laboratorul <span class="grad-text">3D</span></h1>
-        <p class="lead reveal delay-1">Alege un robot, rotește-l trăgând cu mouse-ul, apropie-l cu rotița și apasă pe el pentru o surpriză. Toți roboții sunt construiți și animați din cod, cu biblioteca <b>Three.js</b> (WebGL).</p>
+        <p class="lead reveal delay-1">Alege un robot, rotește-l cu mouse-ul și apasă pe el.</p>
       </div>
     </section>
 
@@ -77,18 +77,10 @@
           <h2>Grafică 3D în <span class="grad-text">browser</span></h2>
         </div>
         <div class="grid grid-4">
-          <div class="card reveal"><h3>Scenă</h3><p>Containerul în care punem obiectele, luminile și camera.</p></div>
-          <div class="card reveal delay-1"><h3>Cameră</h3><p>Perspectiva din care privim scena. O controlăm cu OrbitControls.</p></div>
-          <div class="card reveal delay-2"><h3>Geometrie + Material</h3><p>Forma pieselor (cub, cilindru, roată dințată) și aspectul (culoare, metal, rugozitate).</p></div>
-          <div class="card reveal delay-3"><h3>Lumini + Randare</h3><p>Luminile și WebGL desenează scena de ~60 de ori pe secundă.</p></div>
-        </div>
-        <div class="card reveal" style="margin-top:30px">
-          <p class="mono" style="color:var(--muted);font-size:.9rem;margin-bottom:10px">// exemplu: un cub care se rotește</p>
-<pre class="mono" style="white-space:pre-wrap;color:var(--text);font-size:.92rem;line-height:1.7"><span style="color:var(--violet)">const</span> scena = <span style="color:var(--violet)">new</span> THREE.Scene();
-<span style="color:var(--violet)">const</span> camera = <span style="color:var(--violet)">new</span> THREE.PerspectiveCamera(<span style="color:var(--gold)">50</span>, latime / inaltime, <span style="color:var(--gold)">0.1</span>, <span style="color:var(--gold)">100</span>);
-<span style="color:var(--violet)">const</span> cub = <span style="color:var(--violet)">new</span> THREE.Mesh(<span style="color:var(--violet)">new</span> THREE.BoxGeometry(<span style="color:var(--gold)">1</span>, <span style="color:var(--gold)">1</span>, <span style="color:var(--gold)">1</span>), <span style="color:var(--violet)">new</span> THREE.MeshStandardMaterial({ color: <span style="color:var(--green)">0xd9541e</span> }));
-scena.add(cub);
-<span style="color:var(--violet)">function</span> <span style="color:var(--cyan)">animeaza</span>() { cub.rotation.y += <span style="color:var(--gold)">0.01</span>; renderer.render(scena, camera); requestAnimationFrame(animeaza); }</pre>
+          <div class="card reveal"><h3>Scenă</h3><p>Locul unde stau obiectele.</p></div>
+          <div class="card reveal delay-1"><h3>Cameră</h3><p>De unde privim scena.</p></div>
+          <div class="card reveal delay-2"><h3>Geometrie + Material</h3><p>Forma și culoarea pieselor.</p></div>
+          <div class="card reveal delay-3"><h3>Lumini + Randare</h3><p>Desenarea de 60 de ori pe secundă.</p></div>
         </div>
       </div>
     </section>

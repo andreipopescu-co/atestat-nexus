@@ -59,7 +59,7 @@ atestat-nexus/
 | Tehnologie | Unde este folosită |
 |---|---|
 | **HTML5** | structura semantică a paginilor (`header`, `nav`, `main`, `section`, `footer`), formulare |
-| **CSS3** | variabile, Flexbox, Grid, transformări 3D (carduri care se întorc, cub), animații `@keyframes`, design responsive |
+| **CSS3** | variabile, Flexbox, Grid, transformări 3D (carduri care se întorc), animații `@keyframes`, design responsive |
 | **JavaScript** | toată interactivitatea, fără biblioteci externe (în afară de Three.js) |
 | **Three.js (WebGL)** | robotul 3D din pagina Acasă și cei 6 roboți din laborator |
 | **Canvas 2D** | brațul robotic, previzualizarea din configurator, imaginile din galerie |
@@ -74,11 +74,11 @@ atestat-nexus/
 
 ### Informații (`informatii.html`)
 - Ce este un robot și din ce este format (tab-uri: senzori, controler, actuatori, energie, structură).
-- Tipuri de roboți pe carduri care se întorc în 3D, cronologie de la Leonardo da Vinci (1495) până azi, cele trei legi ale roboticii (Isaac Asimov), avantaje și provocări.
+- Tipuri de roboți pe carduri care se întorc în 3D, o cronologie scurtă (1920 – azi).
 - **Braț robotic interactiv**: un braț cu două segmente, controlat din glisoare sau prin click pe locul unde trebuie să ajungă. Folosește **cinematica directă** (din unghiuri calculăm poziția) și **cinematica inversă** (din poziție calculăm unghiurile, cu teorema cosinusului). Modul automat ridică o minge și o mută în alt loc.
 
 ### Aplicații (`aplicatii.html`)
-- Opt domenii în care se folosesc roboții (industrie, medicină, spațiu, agricultură etc.).
+- Patru domenii în care se folosesc roboții (industrie, medicină, spațiu, acasă).
 - **Configurator de robot**: alegi sistemul de deplasare (roți, șenile, picioare, elice), senzorii, brațul, bateria și culoarea. Programul calculează greutatea, autonomia (din energia bateriei în Wh și consumul în W), viteza și costul estimat și desenează robotul animat.
 - Carusel automat de imagini.
 
@@ -112,7 +112,7 @@ atestat-nexus/
 - **Modelele 3D** sunt construite direct în cod, din cutii, cilindri, sfere și roți dințate extrudate.
 - **Sunetele** sunt sintetizate în browser cu Web Audio API.
 
-Astfel, toate resursele sunt originale și nu există probleme de drepturi de autor.
+Imaginile, modelele 3D și sunetele sunt create special pentru proiect. Singurele resurse preluate sunt cele două videoclipuri din galerie (sursa: TikTok), folosite doar în scop educativ.
 
 ## 7. Design, compatibilitate și accesibilitate
 

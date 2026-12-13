@@ -35,7 +35,7 @@
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">Acasă</a> / Informații</div>
         <h1 class="reveal">Totul despre <span class="grad-text">roboți</span></h1>
-        <p class="lead reveal delay-1">De la cavalerul mecanic al lui Leonardo da Vinci la roverele de pe Marte — află ce este un robot, din ce este construit și cum se mișcă.</p>
+        <p class="lead reveal delay-1">Ce este un robot, din ce este făcut și cum se mișcă.</p>
       </div>
     </section>
 
@@ -45,14 +45,8 @@
         <div class="reveal from-left">
           <span class="eyebrow">Definiție</span>
           <h2>Ce este un <span class="grad-text">robot</span>?</h2>
-          <p class="lead">Un robot este o mașină programabilă, capabilă să execute automat o serie de acțiuni. El își percepe mediul prin <b>senzori</b>, prelucrează informațiile cu ajutorul unui <b>program</b> și acționează asupra lumii prin <b>motoare</b>.</p>
-          <ul class="check-list">
-            <li><b style="color:var(--text)">Percepe</b> — măsoară distanțe, lumină, temperatură, atingere</li>
-            <li><b style="color:var(--text)">Decide</b> — programul compară datele și alege acțiunea</li>
-            <li><b style="color:var(--text)">Acționează</b> — se deplasează, apucă obiecte, sudează, vopsește</li>
-            <li><b style="color:var(--text)">Repetă</b> — ciclul se reia de zeci sau sute de ori pe secundă</li>
-          </ul>
-          <p style="color:var(--muted)">Cuvântul „robot” vine din limba cehă (<i>robota</i> = muncă grea) și a fost folosit pentru prima dată de scriitorul Karel Čapek, în piesa de teatru <i>R.U.R.</i> (1920).</p>
+          <p class="lead">O mașină programabilă care percepe mediul prin <b>senzori</b>, decide cu un <b>program</b> și acționează prin <b>motoare</b>.</p>
+          <p style="color:var(--muted);margin-top:12px">Cuvântul vine din cehă: <i>robota</i> = muncă grea.</p>
         </div>
         <div class="img-frame reveal from-right">
           <img src="assets/img/robot-asistent.jpg" alt="Robot asistent" loading="lazy">
@@ -66,7 +60,6 @@
         <div class="section-head reveal">
           <span class="eyebrow">Anatomie</span>
           <h2>Din ce este făcut un <span class="grad-text">robot</span></h2>
-          <p class="lead">Apasă pe fiecare componentă pentru a afla mai multe.</p>
         </div>
         <div class="tabs reveal" role="tablist">
           <button class="tab-btn active" data-tab="senzori">Senzori</button>
@@ -80,13 +73,11 @@
             <div class="split">
               <div>
                 <h3 class="grad-text" style="font-size:1.4rem">Senzorii — „simțurile” robotului</h3>
-                <p class="lead">Senzorii transformă mărimi din mediul înconjurător în semnale electrice pe care controlerul le poate citi.</p>
+                <p class="lead">Măsoară distanța, lumina sau atingerea.</p>
                 <ul class="check-list">
-                  <li><b style="color:var(--text)">Ultrasonic</b> — măsoară distanța prin ecou, ca liliecii</li>
-                  <li><b style="color:var(--text)">Infraroșu și LIDAR</b> — detectează obstacole și desenează harta camerei</li>
-                  <li><b style="color:var(--text)">Cameră video</b> — „ochii” robotului</li>
-                  <li><b style="color:var(--text)">Giroscop și accelerometru</b> — echilibrul și orientarea</li>
-                  <li><b style="color:var(--text)">Senzori de atingere</b> — opresc robotul la contact</li>
+                  <li>Ultrasonic și LIDAR — distanțe și obstacole</li>
+                  <li>Cameră video — „ochii” robotului</li>
+                  <li>Giroscop — echilibrul</li>
                 </ul>
               </div>
               <div class="img-frame"><img src="assets/img/robot-aspirator.jpg" alt="Robot aspirator cu senzor LIDAR" loading="lazy"></div>
@@ -96,8 +87,8 @@
             <div class="split">
               <div>
                 <h3 class="grad-text" style="font-size:1.4rem">Controlerul — „creierul”</h3>
-                <p class="lead">Un microcontroler (de exemplu o placă Arduino) sau un mini-calculator (de exemplu Raspberry Pi) rulează programul robotului.</p>
-                <p style="color:var(--muted);margin-top:14px">Programul este o buclă infinită: citește senzorii → calculează → trimite comenzi motoarelor. Se scrie de obicei în C/C++ sau Python, folosind structuri <span class="mono" style="color:var(--cyan)">if</span>, <span class="mono" style="color:var(--cyan)">while</span> și funcții — exact ca la ora de informatică.</p>
+                <p class="lead">O placă Arduino sau Raspberry Pi rulează programul.</p>
+                <p style="color:var(--muted);margin-top:14px">Programul e o buclă: citește senzorii → decide → comandă motoarele.</p>
               </div>
               <div class="img-frame"><img src="assets/img/placa-circuit.jpg" alt="Placa de control a robotului" loading="lazy"></div>
             </div>
@@ -106,14 +97,12 @@
             <div class="split">
               <div>
                 <h3 class="grad-text" style="font-size:1.4rem">Actuatorii — „mușchii”</h3>
-                <p class="lead">Actuatorii transformă energia electrică în mișcare.</p>
+                <p class="lead">Transformă energia electrică în mișcare.</p>
                 <ul class="check-list">
-                  <li><b style="color:var(--text)">Motor de curent continuu</b> — rotește roțile</li>
-                  <li><b style="color:var(--text)">Servomotor</b> — se oprește exact la unghiul cerut (brațe, articulații)</li>
-                  <li><b style="color:var(--text)">Motor pas cu pas</b> — mișcări foarte precise (imprimante 3D)</li>
-                  <li><b style="color:var(--text)">Pistoane hidraulice și pneumatice</b> — forță mare</li>
+                  <li>Motor de curent continuu — roțile</li>
+                  <li>Servomotor — brațe și articulații</li>
+                  <li>Roți dințate — schimbă viteza și forța</li>
                 </ul>
-                <p style="color:var(--muted)">Roțile dințate transmit mișcarea și schimbă viteza și forța motorului.</p>
               </div>
               <div class="img-frame"><img src="assets/img/roti-dintate.jpg" alt="Roți dințate" loading="lazy"></div>
             </div>
@@ -122,8 +111,8 @@
             <div class="split">
               <div>
                 <h3 class="grad-text" style="font-size:1.4rem">Sursa de energie</h3>
-                <p class="lead">Roboții mobili folosesc acumulatori (Li‑ion, LiPo), cei industriali sunt legați la rețeaua electrică, iar roverele spațiale folosesc panouri solare sau generatoare nucleare.</p>
-                <p style="color:var(--muted);margin-top:14px">Capacitatea bateriei se măsoară în mAh sau Wh și stabilește <b>autonomia</b> — cât timp poate lucra robotul fără reîncărcare. Încearcă și configuratorul din pagina Aplicații!</p>
+                <p class="lead">Acumulatori, priză sau panouri solare.</p>
+                <p style="color:var(--muted);margin-top:14px">Bateria stabilește <b>autonomia</b> — cât lucrează robotul fără încărcare.</p>
               </div>
               <div class="img-frame"><img src="assets/img/drona.jpg" alt="Dronă cu acumulator" loading="lazy"></div>
             </div>
@@ -132,8 +121,8 @@
             <div class="split">
               <div>
                 <h3 class="grad-text" style="font-size:1.4rem">Structura mecanică</h3>
-                <p class="lead">Scheletul robotului — șasiu, brațe, roți, șenile sau picioare — este proiectat în programe de desen tehnic (CAD) și realizat din aluminiu, oțel, plastic sau fibră de carbon.</p>
-                <p style="color:var(--muted);margin-top:14px">Numărul de mișcări independente ale unui robot se numește <b>grade de libertate</b>. Un braț industrial are de obicei 6 grade de libertate, la fel ca brațul uman de la umăr la încheietură.</p>
+                <p class="lead">Șasiu, brațe, roți sau picioare, din metal sau plastic.</p>
+                <p style="color:var(--muted);margin-top:14px">Un braț industrial are de obicei 6 <b>grade de libertate</b>.</p>
               </div>
               <div class="img-frame"><img src="assets/img/schita-robot.jpg" alt="Schiță tehnică a unui robot" loading="lazy"></div>
             </div>
@@ -148,7 +137,6 @@
         <div class="section-head reveal">
           <span class="eyebrow">Clasificare</span>
           <h2>Tipuri de <span class="grad-text">roboți</span></h2>
-          <p class="lead">Treci cu mouse-ul (sau atinge) cardurile pentru a le întoarce.</p>
         </div>
         <div class="grid grid-3">
           <div class="flip reveal"><div class="flip-inner"><div class="flip-face"><h3>Industriali</h3><p class="flip-hint">apasă pentru detalii</p></div><div class="flip-face flip-back"><h3>Industriali</h3><p>Brațe fixe care sudează, vopsesc și asamblează mașini, telefoane sau alimente, cu o precizie de sutimi de milimetru.</p></div></div></div>
@@ -167,7 +155,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Demo interactiv</span>
           <h2>Comandă un <span class="grad-text">braț robotic</span></h2>
-          <p class="lead">Mișcă glisoarele pentru umăr și cot sau <b>apasă oriunde pe desen</b>: brațul calculează singur unghiurile necesare ca să ajungă acolo.</p>
+          <p class="lead">Mișcă glisoarele sau <b>apasă pe desen</b>.</p>
         </div>
         <div class="nn-demo reveal">
           <div class="card">
@@ -195,76 +183,16 @@
           <h2>Cronologia <span class="grad-text">roboticii</span></h2>
         </div>
         <div class="timeline">
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1495</div><h3>Cavalerul lui Leonardo</h3><p>Leonardo da Vinci proiectează un cavaler mecanic în armură, acționat de scripeți și cabluri, care se putea ridica și mișca brațele.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1920</div><h3>Se naște cuvântul „robot”</h3><p>Karel Čapek scrie piesa <i>R.U.R.</i> despre muncitori artificiali. Cuvântul fusese sugerat de fratele său, Josef.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1942</div><h3>Legile roboticii</h3><p>Scriitorul Isaac Asimov formulează cele trei legi ale roboticii, devenite celebre în literatură și film.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1961</div><h3>Unimate</h3><p>Primul robot industrial începe lucrul la o fabrică de mașini General Motors, manipulând piese fierbinți.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1997</div><h3>Sojourner pe Marte</h3><p>Primul rover care se deplasează pe o altă planetă, în cadrul misiunii NASA Mars Pathfinder.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">2000</div><h3>ASIMO</h3><p>Honda prezintă robotul umanoid ASIMO, care putea merge, urca scări și alerga.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year grad-text">2002</div><h3>Roboți în case</h3><p>Apare robotul aspirator Roomba — milioane de familii au de atunci un robot acasă.</p></div>
-          <div class="tl-item reveal from-right"><div class="tl-year grad-text">2021</div><h3>Perseverance și Ingenuity</h3><p>Un nou rover ajunge pe Marte, iar elicopterul Ingenuity face primul zbor cu motor pe o altă planetă.</p></div>
-          <div class="tl-item reveal from-left"><div class="tl-year gold-text">Azi</div><h3>Coboți și umanoizi</h3><p>Roboții colaborativi lucrează lângă oameni fără cuști de protecție, iar roboții umanoizi încep să fie testați în fabrici și depozite.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1920</div><h3>Cuvântul „robot”</h3><p>Apare în piesa <i>R.U.R.</i> de Karel Čapek.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year grad-text">1961</div><h3>Unimate</h3><p>Primul robot industrial, la General Motors.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">1997</div><h3>Sojourner</h3><p>Primul rover pe Marte.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year grad-text">2000</div><h3>ASIMO</h3><p>Robotul umanoid al Honda merge și urcă scări.</p></div>
+          <div class="tl-item reveal from-left"><div class="tl-year grad-text">2002</div><h3>Roomba</h3><p>Robotul aspirator intră în case.</p></div>
+          <div class="tl-item reveal from-right"><div class="tl-year gold-text">Azi</div><h3>Coboți și umanoizi</h3><p>Roboți care lucrează lângă oameni.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Legile roboticii -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Isaac Asimov · 1942</span>
-          <h2>Cele trei <span class="grad-text">legi ale roboticii</span></h2>
-          <p class="lead">Au fost scrise pentru povestiri science-fiction, dar inspiră și azi discuțiile despre siguranța roboților.</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card reveal"><h3>Prima lege</h3><p>Un robot nu are voie să rănească o ființă umană sau, prin neintervenție, să permită ca o ființă umană să fie rănită.</p></div>
-          <div class="card reveal delay-1"><h3>A doua lege</h3><p>Un robot trebuie să asculte ordinele date de oameni, cu excepția celor care contrazic prima lege.</p></div>
-          <div class="card reveal delay-2"><h3>A treia lege</h3><p>Un robot trebuie să-și protejeze propria existență, atât timp cât asta nu contrazice prima sau a doua lege.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Avantaje / provocări + cub 3D CSS -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Perspective</span>
-          <h2>Avantaje și <span class="grad-text">provocări</span></h2>
-        </div>
-        <div class="grid grid-3" style="align-items:center">
-          <div class="card reveal from-left">
-            <h3 style="color:var(--green)">Avantaje</h3>
-            <ul class="check-list">
-              <li>Preiau munca grea și periculoasă</li>
-              <li>Precizie și calitate constantă</li>
-              <li>Ajung unde omul nu poate (spațiu, adâncuri)</li>
-              <li>Ajută la operații chirurgicale delicate</li>
-            </ul>
-          </div>
-          <div class="reveal zoom">
-            <div class="cube-scene">
-              <div class="cube">
-                <div class="cube-face grad-text">SENZORI</div>
-                <div class="cube-face grad-text">MOTOARE</div>
-                <div class="cube-face grad-text">COD</div>
-                <div class="cube-face grad-text">ENERGIE</div>
-                <div class="cube-face grad-text">ROBOT</div>
-                <div class="cube-face grad-text">VIITOR</div>
-              </div>
-            </div>
-          </div>
-          <div class="card reveal from-right">
-            <h3 style="color:var(--red)">Provocări</h3>
-            <ul class="check-list">
-              <li>Cost mare de cumpărare și întreținere</li>
-              <li>Siguranța oamenilor din jur</li>
-              <li>Consum de energie și baterii</li>
-              <li>Schimbări pe piața muncii</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Subsol -->
