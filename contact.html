@@ -33,7 +33,6 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumb reveal"><a href="index.html">Acasă</a> / Contact</div>
         <h1 class="reveal">Hai să <span class="grad-text">vorbim</span></h1>
         <p class="lead reveal delay-1">Ai o întrebare? Scrie-ne mai jos.</p>
       </div>
@@ -55,23 +54,7 @@
               <div class="field"><input type="text" id="f-name" placeholder=" " autocomplete="name"><label for="f-name">Nume și prenume *</label><span class="err"></span></div>
               <div class="field"><input type="email" id="f-email" placeholder=" " autocomplete="email"><label for="f-email">Adresă de e-mail *</label><span class="err"></span></div>
             </div>
-            <div class="form-row">
-              <div class="field"><input type="tel" id="f-phone" placeholder=" " autocomplete="tel"><label for="f-phone">Telefon (opțional)</label><span class="err"></span></div>
-              <div class="field">
-                <select id="f-subject" aria-label="Subiect">
-                  <option value="">— Alege subiectul * —</option>
-                  <option>Întrebare despre roboți</option>
-                  <option>Întrebare despre configurator</option>
-                  <option>Feedback despre site</option>
-                  <option>Colaborare</option>
-                  <option>Altceva</option>
-                </select><span class="err"></span>
-              </div>
-            </div>
             <div class="field"><textarea id="f-msg" placeholder=" " maxlength="500"></textarea><label for="f-msg">Mesajul tău *</label><span class="char-count" id="f-count">0/500</span><span class="err"></span></div>
-            <label style="display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem;margin-bottom:20px;cursor:pointer">
-              <input type="checkbox" id="f-agree" style="margin-top:4px;accent-color:var(--cyan)"> Sunt de acord ca datele mele să fie folosite doar pentru a primi un răspuns.
-            </label>
             <button class="btn" type="submit" id="f-submit">Trimite mesajul</button>
           </form>
           <div id="form-success" style="display:none;text-align:center;padding:40px 10px">
@@ -93,51 +76,13 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section style="padding-top:48px">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2>Întrebări <span class="grad-text">frecvente</span></h2>
-        </div>
-        <div class="faq">
-          <div class="faq-item reveal"><button class="faq-q">Ce tehnologii au fost folosite?</button><div class="faq-a"><p>HTML5, CSS3 și JavaScript. Roboții 3D folosesc Three.js.</p></div></div>
-          <div class="faq-item reveal"><button class="faq-q">Funcționează fără internet?</button><div class="faq-a"><p>Da, toate fișierele sunt locale. Doar harta are nevoie de internet.</p></div></div>
-          <div class="faq-item reveal"><button class="faq-q">Pot opri sunetele?</button><div class="faq-a"><p>Da, din butonul „Sunet” din meniu.</p></div></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Subsol -->
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" fill="#ffffff"/><circle cx="9" cy="13" r="2" fill="#d9541e"/><circle cx="15" cy="13" r="2" fill="#d9541e"/><rect x="11" y="2" width="2" height="5" fill="#ffffff"/></svg></span>NEXUS</a>
-          <p style="margin-top:14px">Site educativ despre roboți și robotică, realizat ca lucrare pentru examenul de atestat profesional la informatică.</p>
-        </div>
-        <div>
-          <h4>Pagini</h4>
-          <ul>
-            <li><a href="index.html">Acasă</a></li>
-            <li><a href="informatii.html">Informații</a></li>
-            <li><a href="aplicatii.html">Aplicații</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Interactiv</h4>
-          <ul>
-            <li><a href="galerie.html">Galerie</a></li>
-            <li><a href="laborator-3d.html">Laborator 3D</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span class="year">2026</span> NEXUS Robotics — Proiect atestat informatică</span>
-        <span class="mono">HTML5 · CSS3 · JavaScript · Three.js · Web Audio</span>
-      </div>
+    <div class="container footer-simple">
+      <span>© <span class="year">2026</span> NEXUS — Proiect atestat la informatică</span>
+      <span>Popescu Andrei-George-Constantin, clasa a XII-a A</span>
     </div>
   </footer>
 

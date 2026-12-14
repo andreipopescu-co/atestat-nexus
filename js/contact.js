@@ -1,5 +1,5 @@
 /* =========================================================
-   Pagina Contact — validare formular în timp real, FAQ
+   Pagina Contact — validare formular în timp real
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   const $ = id => document.getElementById(id);
@@ -8,8 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const rules = {
     'f-name': v => v.trim().length < 3 ? 'Introdu numele complet (minim 3 caractere).' : (!/^[a-zA-ZăâîșțĂÂÎȘȚşţŞŢ\s\-]+$/.test(v.trim()) ? 'Numele poate conține doar litere.' : ''),
     'f-email': v => !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) ? 'Adresa de e-mail nu este validă.' : '',
-    'f-phone': v => v.trim() && !/^(\+4)?0?7\d{8}$/.test(v.replace(/[\s.\-]/g, '')) ? 'Număr invalid (ex: 07xx xxx xxx).' : '',
-    'f-subject': v => !v ? 'Alege un subiect.' : '',
     'f-msg': v => v.trim().length < 10 ? 'Mesajul trebuie să aibă cel puțin 10 caractere.' : ''
   };
   function check(id) {
@@ -30,12 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const ok = Object.keys(rules).map(check).every(Boolean);
     if (!ok) { window.NexusSFX && NexusSFX.error(); toast('Verifică câmpurile marcate cu roșu.', 'error'); form.querySelector('.invalid input, .invalid textarea, .invalid select')?.focus(); return; }
-    if (!$('f-agree').checked) { window.NexusSFX && NexusSFX.error(); toast('Bifează acordul pentru prelucrarea datelor.', 'error'); return; }
     const btn = $('f-submit'); btn.disabled = true; btn.textContent = 'Se trimite...';
     // simulăm trimiterea (site static) și salvăm mesajul local
     setTimeout(() => {
       const msgs = JSON.parse(localStorage.getItem('nexus-mesaje') || '[]');
-      msgs.push({ nume: $('f-name').value.trim(), email: $('f-email').value.trim(), subiect: $('f-subject').value, mesaj: $('f-msg').value.trim(), data: new Date().toISOString() });
+      msgs.push({ nume: $('f-name').value.trim(), email: $('f-email').value.trim(), mesaj: $('f-msg').value.trim(), data: new Date().toISOString() });
       localStorage.setItem('nexus-mesaje', JSON.stringify(msgs));
       $('success-text').textContent = `Mulțumim, ${$('f-name').value.trim().split(' ')[0]}! Îți vom răspunde la ${$('f-email').value.trim()}. (Mesaje salvate în acest browser: ${msgs.length})`;
       form.style.display = 'none'; $('form-success').style.display = 'block';
@@ -48,10 +45,4 @@ document.addEventListener('DOMContentLoaded', () => {
     $('f-count').textContent = '0/500'; $('form-success').style.display = 'none'; form.style.display = 'block';
   };
 
-  /* ---------- FAQ acordeon ---------- */
-  document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
-    const item = q.parentElement, a = item.querySelector('.faq-a'), open = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
-    if (!open) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
-  }));
 });

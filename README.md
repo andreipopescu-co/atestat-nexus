@@ -11,12 +11,12 @@ Dublu-click pe **`index.html`** (Chrome, Edge sau Firefox). Nu necesită server 
 ## Pagini
 | Pagină | Conținut |
 |---|---|
-| `index.html` | Acasă — robot 3D interactiv, roți dințate animate, statistici |
-| `informatii.html` | Ce este un robot, componente, tipuri, cronologie, braț robotic interactiv |
-| `aplicatii.html` | Domenii de utilizare, configurator de robot, carusel de imagini |
+| `index.html` | Acasă — robot 3D interactiv, roți dințate animate |
+| `informatii.html` | Ce este un robot, componente, tipuri, braț robotic interactiv |
+| `aplicatii.html` | Domenii de utilizare, configurator de robot |
 | `galerie.html` | 12 imagini cu roboți, filtre, lightbox, 2 videoclipuri |
 | `laborator-3d.html` | 6 roboți 3D animați (Three.js) |
-| `contact.html` | Formular cu validare, FAQ, hartă |
+| `contact.html` | Datele lucrării, formular cu validare, hartă |
 
 ## Tehnologii
 HTML5 · CSS3 · JavaScript · Three.js (WebGL) · Canvas 2D · Web Audio API (efecte sonore)

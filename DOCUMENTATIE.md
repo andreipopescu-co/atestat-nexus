@@ -43,11 +43,11 @@ atestat-nexus/
 │   ├── robot-parts.js    Piese 3D refolosite: robotul și roțile dințate
 │   ├── hero3d.js         Scena 3D din pagina Acasă
 │   ├── informatii.js     Tab-uri, carduri, simularea brațului robotic
-│   ├── aplicatii.js      Configuratorul de robot și caruselul
+│   ├── aplicatii.js      Configuratorul de robot
 │   ├── galerie.js        Filtre și lightbox
 │   ├── video.js          Încărcarea și redarea videoclipurilor
 │   ├── lab3d.js          Laboratorul 3D
-│   ├── contact.js        Validarea formularului și FAQ
+│   ├── contact.js        Validarea formularului
 │   └── lib/              Three.js r147 + OrbitControls (licență MIT)
 ├── assets/img/           12 imagini JPG + favicon SVG
 ├── assets/video/         2 videoclipuri MP4 + imagini de previzualizare
@@ -70,35 +70,28 @@ atestat-nexus/
 
 ### Acasă (`index.html`)
 - Scenă 3D: un robot pe o platformă, cu trei roți dințate care se angrenează corect (vitezele de rotație respectă raportul numărului de dinți). Capul robotului urmărește mouse-ul; la click robotul sare și face cu mâna.
-- Statistici animate (contoare), carduri cu legături către celelalte pagini.
+- Carduri cu legături către celelalte pagini.
 
 ### Informații (`informatii.html`)
-- Ce este un robot și din ce este format (tab-uri: senzori, controler, actuatori, energie, structură).
-- Tipuri de roboți pe carduri care se întorc în 3D, o cronologie scurtă (1920 – azi).
+- Ce este un robot și din ce este format (tab-uri: senzori, controler, motoare).
+- Trei tipuri de roboți (industriali, mobili, umanoizi) pe carduri care se întorc în 3D.
 - **Braț robotic interactiv**: un braț cu două segmente, controlat din glisoare sau prin click pe locul unde trebuie să ajungă. Folosește **cinematica directă** (din unghiuri calculăm poziția) și **cinematica inversă** (din poziție calculăm unghiurile, cu teorema cosinusului). Modul automat ridică o minge și o mută în alt loc.
 
 ### Aplicații (`aplicatii.html`)
 - Patru domenii în care se folosesc roboții (industrie, medicină, spațiu, acasă).
 - **Configurator de robot**: alegi sistemul de deplasare (roți, șenile, picioare, elice), senzorii, brațul, bateria și culoarea. Programul calculează greutatea, autonomia (din energia bateriei în Wh și consumul în W), viteza și costul estimat și desenează robotul animat.
-- Carusel automat de imagini.
 
 ### Galerie (`galerie.html`)
 - 12 imagini în 4 categorii (industrie, explorare, casnici și umanoizi, tehnică), filtrare cu animație, lightbox cu navigare din tastatură (← → Esc).
-- Secțiunea „Videoclipuri”: două clipuri MP4 (H.264/AAC) redate cu elementul HTML5 `<video>`, cu imagine de previzualizare (`poster`). Fișierele sunt în `assets/video/` și au căi relative, deci merg și pe GitHub Pages, și offline, deschizând fișierele local. Sursa clipurilor: TikTok; drepturile aparțin autorilor originali, utilizare în scop educativ.
-- Optimizare după dispozitiv (`js/video.js` + CSS):
-  - fiecare clip are câte două variante: originală (calculator, tabletă) și „-mobil”, mai mică (2,7 MB în loc de 7 MB, respectiv 0,7 MB în loc de 1,2 MB); browserul o alege singur cu `<source media="(max-width: 760px)">`;
-  - nimic nu se descarcă până nu ajungi aproape de clip (`preload="none"`, apoi `metadata` prin `IntersectionObserver`); în modul „economisire date” nu se preîncarcă nimic;
-  - încadrare: fiecare clip își păstrează proporția (2,4:1 și 1:1) prin `aspect-ratio`, iar lățimea e limitată astfel încât clipul să încapă întreg pe înălțimea ecranului (ex. telefon ținut orizontal);
-  - pe ecrane late clipul pătrat stă lângă text; pe telefon, clipurile stau unul sub altul;
-  - rulează un singur clip odată, iar clipul se pune pe pauză când derulezi mai departe.
+- Două videoclipuri MP4 (sursa: TikTok, folosite în scop educativ), salvate local în `assets/video/`, deci merg și fără internet. Pe telefon se încarcă o variantă mai mică (`js/video.js`), iar clipurile se descarcă doar când ajungi la ele.
 
 ### Laborator 3D (`laborator-3d.html`)
 - Șase roboți construiți din forme geometrice și animați: robot asistent, braț industrial care mută cutii, rover pe Marte, dronă, angrenaj de roți dințate, robot-câine care merge.
 - Comenzi: rotire automată, wireframe, culoare, viteză, reset, captură de ecran (PNG); afișează FPS.
 
 ### Contact (`contact.html`)
-- Formular cu validare în timp real (nume, e-mail, telefon, subiect, mesaj, acord), contor de caractere, mesaj de succes.
-- Hartă OpenStreetMap și întrebări frecvente (acordeon).
+- Datele lucrării și un formular cu validare în timp real (nume, e-mail, mesaj), contor de caractere, mesaj de succes.
+- Hartă OpenStreetMap a Petroșaniului.
 
 ### Elemente comune tuturor paginilor (`main.js`)
 - Meniu adaptiv (hamburger pe telefon), buton „înapoi sus”.

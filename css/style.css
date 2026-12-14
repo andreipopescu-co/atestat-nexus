@@ -353,7 +353,8 @@ input[type=color] { width: 46px; height: 30px; border: 1px solid var(--border); 
 #to-top.show { opacity: 1; visibility: visible; }
 
 /* ---------- Subsol ---------- */
-footer { border-top: 1px solid var(--border); padding: 48px 0 32px; background: var(--bg-2); }
+footer { border-top: 1px solid var(--border); padding: 22px 0; background: var(--bg-2); }
+.footer-simple { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .88rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; }
 .footer-grid h4 { margin-bottom: 10px; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .footer-grid ul { list-style: none; }

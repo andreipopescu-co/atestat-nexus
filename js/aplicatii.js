@@ -135,7 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
   update();
 
   /* ---------- Carusel ---------- */
-  const car = $('carousel'), track = car.querySelector('.carousel-track'), dots = car.querySelector('.carousel-dots');
+  const car = $('carousel'); if (!car) return;
+  const track = car.querySelector('.carousel-track'), dots = car.querySelector('.carousel-dots');
   const n = track.children.length; let idx = 0;
   for (let i = 0; i < n; i++) { const d = document.createElement('button'); d.setAttribute('aria-label', 'Imaginea ' + (i + 1)); d.onclick = () => go(i); dots.appendChild(d); }
   function go(i) { idx = (i + n) % n; track.style.transform = `translateX(-${idx * 100}%)`; [...dots.children].forEach((d, k) => d.classList.toggle('active', k === idx)); }
